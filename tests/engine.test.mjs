@@ -320,15 +320,20 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
     }
   });
 
-  it('o catálogo de 2026-11-26 (v1.3.0): 14 personagens, 153 poses, 74 ciclos, 31 mãos e a Capi redesenhada', () => {
+  it('o catálogo de 2026-11-28 (v1.2.0): 14 personagens, 163 poses, 83 ciclos, 31 mãos e a Capi redesenhada', () => {
     assert.deepEqual([...CHARACTER_IDS], ['anchor', 'capybara', 'donkey', 'dog', 'cat', 'parrot', 'monkey', 'lion', 'einstein', 'torvalds', 'lovelace', 'turing', 'unclebob', 'knuth']);
     for (const id of ['torvalds', 'lovelace', 'turing', 'unclebob', 'knuth']) {
       assert.equal(CHARACTERS[id].face, 'portrait', `${id} é um retrato`);
       assert.equal(CHARACTERS[id].humanoid, true, `${id} é humanoide`);
     }
     assert.deepEqual(CHARACTERS.capybara.extras, ['ears', 'mane'], 'a Capi ganhou o topete e os tufos (juba)');
-    assert.equal(Object.keys(POSES).length, 153);
-    assert.equal(Object.keys(POSE_LOOPS).length, 74);
+    // 2026-11-28: + 10 poses de mesa (a coleção «aula e conversa»), 9 com ciclo — eram 153 poses e 74 ciclos
+    assert.equal(Object.keys(POSES).length, 163);
+    assert.equal(Object.keys(POSE_LOOPS).length, 83);
+    for (const id of ['typeTable', 'pressKey', 'pointScreenTable', 'askOpen', 'betThump', 'connectDots', 'putInside', 'moveOverTable', 'riseTable']) {
+      assert.ok(POSES[id] && POSE_LOOPS[id], `pose de mesa com ciclo ${id}`);
+    }
+    assert.ok(POSES.xBlock && !POSE_LOOPS.xBlock, 'xBlock é parada');
     for (const id of ['pointDown', 'pointBack', 'fingerGuns', 'comeHere', 'blahBlah', 'moneyRub', 'snapFingers', 'grabIdea', 'boom', 'countFive',
       'tada', 'whoa', 'bow', 'groove', 'drumRoll', 'rollOn', 'checkWatch', 'wipeBrow', 'lookAhead', 'chopDown', 'soSoHand', 'rubHandsUp',
       'frameShot', 'pinchPrecise', 'lowerLevel', 'moveOver', 'tableCountOne', 'tableCountTwo', 'tableCountFour', 'tableCountFive']) {
@@ -371,7 +376,7 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
 });
 
 describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', () => {
-  it('dist/ contém exatamente 445 ficheiros .js ofuscados, 444 .d.ts e zero .map/.ts/.tsx', () => {
+  it('dist/ contém exatamente 447 ficheiros .js ofuscados, 446 .d.ts e zero .map/.ts/.tsx', () => {
     const files = walkFiles(DIST_DIR);
     const jsFiles = files.filter((f) => f.endsWith('.js'));
     const dtsFiles = files.filter((f) => f.endsWith('.d.ts'));
@@ -380,8 +385,9 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
       (f) => (f.endsWith('.ts') && !f.endsWith('.d.ts')) || f.endsWith('.tsx')
     );
 
-    assert.equal(jsFiles.length, 445, 'esperados 445 ficheiros .js em dist/');
-    assert.equal(dtsFiles.length, 444, 'esperados 444 ficheiros .d.ts em dist/');
+    // 2026-11-28: + core/news/run-name e presets/drafts/table-drafts (eram 445 e 444)
+    assert.equal(jsFiles.length, 447, 'esperados 447 ficheiros .js em dist/');
+    assert.equal(dtsFiles.length, 446, 'esperados 446 ficheiros .d.ts em dist/');
     assert.equal(mapFiles.length, 0, 'zero ficheiros .map permitidos em dist/');
     assert.equal(rawTsFiles.length, 0, 'zero ficheiros .ts/.tsx crus permitidos em dist/');
 

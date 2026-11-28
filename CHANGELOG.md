@@ -16,6 +16,13 @@ Sincronizado com o código do capi-animation-studio (`packages/anchor`) pelo `sc
 - **A Capi redesenhada**: pelagem (`coat`), topete esculpido e tufos na silhueta, bochechas fofas, olho «anime» com
   segundo brilho, blush em três traços e sombreado suave com luz de recorte; bigodes 3D nos outros animais.
 - **5 personagens novos** (retratos humanoides): `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth` — 14 no total.
+- **10 gestos de mesa «aula e conversa»** (163 poses no total, 83 com ciclo próprio): `typeTable`, `pressKey`,
+  `pointScreenTable`, `askOpen`, `betThump`, `connectDots`, `putInside`, `moveOverTable`, `riseTable` e `xBlock` —
+  os cotovelos pousados no tampo, a mão do lado do microfone aquém dele; `moveOver` e `raiseLevel` passam a fazer-se
+  à mesa como `moveOverTable` e `riseTable`. Os cartões, as intenções e as regras do podcast que os prompts leem
+  vêm com eles; o prompt do modo fala não muda.
+- **36 rascunhos de gestos de mesa** em `presets/drafts/table-drafts.ts` (`TABLE_DRAFTS`): poses e ciclos já
+  desenhados, ainda fora do catálogo (não são `PoseId`); desenham-se passando a pose como objeto.
 - **30 poses novas** (153 no total, 74 com ciclo próprio): `pointDown pointBack fingerGuns comeHere blahBlah moneyRub
   snapFingers grabIdea boom countFive tada whoa bow groove drumRoll rollOn checkWatch wipeBrow lookAhead chopDown
   soSoHand rubHandsUp frameShot pinchPrecise lowerLevel moveOver tableCountOne tableCountTwo tableCountFour tableCountFive`.
@@ -36,7 +43,7 @@ Sincronizado com o código do capi-animation-studio (`packages/anchor`) pelo `sc
 
 ### Changed
 
-- `dist/`: 445 módulos `.js` ofuscados e 444 `.d.ts` (eram 353 e 352 na v1.1.0). Os formatos `anchor-embed` v1 e o
+- `dist/`: 447 módulos `.js` ofuscados e 446 `.d.ts` (eram 353 e 352 na v1.1.0). Os formatos `anchor-embed` v1 e o
   envelope v1 não mudaram: um `movement.json` da v1.0.0 continua a abrir.
 - A pose `namaste` saiu do catálogo a pedido do dono (153 poses, 74 com ciclo): quem a pedisse por nome passa a
   receber o erro de pose desconhecida.

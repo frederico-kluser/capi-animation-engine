@@ -116,6 +116,22 @@ export declare const SO_SO_HAND_SWING: Pose;
 export declare const RUB_HANDS_UP_SWING: Pose;
 export declare const PINCH_PRECISE_SWING: Pose;
 export declare const MOVE_OVER_SWING: Pose;
+export declare const TYPE_TABLE_SWING: Pose;
+export declare const TYPE_TABLE_TYPING: {
+    readonly periodMs: 1560;
+    readonly pressMs: 130;
+    readonly taps: readonly LoopTap[];
+};
+export declare const PRESS_KEY_SWING: Pose;
+export declare const PRESS_KEY_KEYFRAMES: NonNullable<PoseLoop['keyframes']>;
+export declare const POINT_SCREEN_TABLE_SWING: Pose;
+export declare const ASK_OPEN_SWING: Pose;
+export declare const BET_THUMP_SWING: Pose;
+export declare const CONNECT_DOTS_SWING: Pose;
+export declare const PUT_INSIDE_SWING: Pose;
+export declare const MOVE_OVER_TABLE_SWING: Pose;
+export declare const MOVE_OVER_TABLE_KEYFRAMES: NonNullable<PoseLoop['keyframes']>;
+export declare const RISE_TABLE_SWING: Pose;
 export declare const POSE_LOOPS: Partial<Record<PoseId, PoseLoop>>;
 export declare const OFFICIAL_POSE_LOOPS: Readonly<Partial<Record<PoseId, PoseLoop>>>;
 export declare const DERIVED_LOOPS: Readonly<Partial<Record<PoseId, {

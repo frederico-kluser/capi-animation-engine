@@ -1129,6 +1129,227 @@ export declare const POSES: {
             readonly angle: 0;
         };
     };
+    readonly typeTable: {
+        readonly head: {
+            readonly turn: 10;
+            readonly nod: 9;
+            readonly tilt: -4;
+        };
+        readonly body: {
+            readonly y: 4;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 386;
+                readonly y: 618;
+            };
+            readonly elbow: Point;
+            readonly shape: 'typing';
+            readonly angle: 74;
+            readonly view: 'back';
+        };
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 614;
+                readonly y: 618;
+            };
+            readonly elbow: Point;
+            readonly shape: 'typing';
+            readonly angle: 106;
+            readonly view: 'back';
+        };
+    };
+    readonly pressKey: {
+        readonly head: {
+            readonly turn: 9;
+            readonly tilt: -6;
+            readonly nod: 7;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 346;
+                readonly y: 610;
+            };
+            readonly elbow: Point;
+            readonly shape: 'point';
+            readonly angle: 66;
+        };
+        readonly armRight: ArmPose;
+        readonly front: 'left';
+    };
+    readonly pointScreenTable: {
+        readonly head: {
+            readonly turn: 22;
+            readonly nod: -6;
+            readonly tilt: -4;
+        };
+        readonly armLeft: ArmPose;
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 656;
+                readonly y: 554;
+            };
+            readonly elbow: Point;
+            readonly shape: 'point';
+            readonly angle: -71;
+        };
+    };
+    readonly askOpen: {
+        readonly head: {
+            readonly turn: 12;
+            readonly tilt: -10;
+            readonly nod: -2;
+        };
+        readonly body: {
+            readonly lean: -1;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 274;
+                readonly y: 556;
+            };
+            readonly elbow: Point;
+            readonly shape: 'palmUp';
+            readonly angle: 198;
+        };
+        readonly armRight: ArmPose;
+    };
+    readonly betThump: {
+        readonly head: {
+            readonly tilt: -5;
+            readonly nod: 4;
+        };
+        readonly armLeft: ArmPose;
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 634;
+                readonly y: 654;
+            };
+            readonly elbow: Point;
+            readonly shape: 'fist';
+            readonly angle: 152;
+            readonly view: 'back';
+        };
+        readonly front: 'right';
+    };
+    readonly connectDots: {
+        readonly head: {
+            readonly tilt: -3;
+            readonly nod: 3;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 398;
+                readonly y: 622;
+            };
+            readonly elbow: Point;
+            readonly shape: 'point';
+            readonly angle: -4;
+        };
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 602;
+                readonly y: 622;
+            };
+            readonly elbow: Point;
+            readonly shape: 'point';
+            readonly angle: 184;
+        };
+    };
+    readonly putInside: {
+        readonly head: {
+            readonly tilt: -4;
+            readonly nod: 8;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 408;
+                readonly y: 670;
+            };
+            readonly elbow: Point;
+            readonly shape: 'palmUp';
+            readonly angle: 2;
+        };
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 560;
+                readonly y: 600;
+            };
+            readonly elbow: Point;
+            readonly shape: 'pinch';
+            readonly angle: 166;
+        };
+        readonly front: 'right';
+    };
+    readonly moveOverTable: {
+        readonly head: {
+            readonly tilt: -3;
+            readonly nod: 3;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 316;
+                readonly y: 612;
+            };
+            readonly elbow: Point;
+            readonly shape: 'flat';
+            readonly angle: -56;
+        };
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 522;
+                readonly y: 644;
+            };
+            readonly elbow: Point;
+            readonly shape: 'flat';
+            readonly angle: -124;
+            readonly view: 'back';
+        };
+    };
+    readonly riseTable: {
+        readonly head: {
+            readonly tilt: -4;
+            readonly nod: -4;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 264;
+                readonly y: 498;
+            };
+            readonly elbow: Point;
+            readonly shape: 'flat';
+            readonly angle: -30;
+            readonly view: 'back';
+        };
+        readonly armRight: ArmPose;
+    };
+    readonly xBlock: {
+        readonly head: {
+            readonly tilt: -2;
+            readonly nod: 2;
+        };
+        readonly armLeft: {
+            readonly hand: {
+                readonly x: 478;
+                readonly y: 600;
+            };
+            readonly elbow: Point;
+            readonly shape: 'flat';
+            readonly angle: -42;
+            readonly view: 'back';
+        };
+        readonly armRight: {
+            readonly hand: {
+                readonly x: 522;
+                readonly y: 600;
+            };
+            readonly elbow: Point;
+            readonly shape: 'flat';
+            readonly angle: -138;
+            readonly view: 'back';
+        };
+        readonly front: 'right';
+    };
     readonly middleFinger: {
         readonly head: {
             readonly tilt: -5;
