@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
+Sincronizado com o código do capi-animation-studio (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.
+
 ### Features
 
 - **A Grace Hopper**: um retrato novo (`hopper`) e as peças da farda — o cabelo curto ondulado `shortWaves`, o
@@ -16,13 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A haste dos óculos segue a altura dos olhos**: `templePoints` passa a aceitar o deslocamento vertical do
   rosto (`eyeLift`) e a dobra da haste deixa de cair na diagonal nos retratos e nas famílias de animais; o
   âncora não muda (0).
-
-## [1.2.0] - 2026-11-26
-
-Sincronizado com o código do capi-animation-studio (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.
-
-### Features
-
 - **A Capi redesenhada**: pelagem (`coat`), topete esculpido e tufos na silhueta, bochechas fofas, olho «anime» com
   segundo brilho, blush em três traços e sombreado suave com luz de recorte; bigodes 3D nos outros animais.
 - **5 personagens novos** (retratos humanoides): `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth` — 14 no total.
