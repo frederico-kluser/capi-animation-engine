@@ -1,6 +1,6 @@
-import type { GlassesId, HairColorId, HairId, TopColorId, TopId } from './outfit.js';
-export type CharacterId = 'anchor' | 'capybara' | 'donkey' | 'dog' | 'cat' | 'parrot' | 'monkey' | 'lion' | 'einstein' | 'torvalds' | 'lovelace' | 'turing' | 'unclebob' | 'knuth';
-export declare const CHARACTER_IDS: readonly ["anchor", "capybara", "donkey", "dog", "cat", "parrot", "monkey", "lion", "einstein", "torvalds", "lovelace", "turing", "unclebob", "knuth"];
+import type { GlassesId, HairColorId, HairId, HatId, TopColorId, TopId } from './outfit.js';
+export type CharacterId = 'anchor' | 'capybara' | 'donkey' | 'dog' | 'cat' | 'parrot' | 'monkey' | 'lion' | 'einstein' | 'torvalds' | 'lovelace' | 'turing' | 'unclebob' | 'knuth' | 'hopper';
+export declare const CHARACTER_IDS: readonly ["anchor", "capybara", "donkey", "dog", "cat", "parrot", "monkey", "lion", "einstein", "torvalds", "lovelace", "turing", "unclebob", "knuth", "hopper"];
 export declare const DEFAULT_CHARACTER: CharacterId;
 export type FaceKitId = 'human' | 'capybara' | 'bird' | 'portrait';
 export declare const FACE_KIT_IDS: readonly ["human", "capybara", "bird", "portrait"];
@@ -24,6 +24,7 @@ export interface CharacterSpec {
     look?: {
         hair?: Exclude<HairId, 'none'>;
         hairColor?: HairColorId;
+        hat?: Exclude<HatId, 'none'>;
         glasses?: Exclude<GlassesId, 'none'>;
         top?: TopId;
         topColor?: TopColorId;

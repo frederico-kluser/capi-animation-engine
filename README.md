@@ -156,14 +156,14 @@ Mesmo quando o `movement.json` vem assinado e encriptado, `<AnchorLivePlayer>` p
 
 | Modificador | Valores |
 | :--- | :--- |
-| `character` | 14 personagens — `anchor`, `capybara`, `donkey`, `dog`, `cat`, `parrot`, `monkey`, `lion`, `einstein`, `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth` (ver a tabela seguinte) |
+| `character` | 15 personagens — `anchor`, `capybara`, `donkey`, `dog`, `cat`, `parrot`, `monkey`, `lion`, `einstein`, `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth`, `hopper` (ver a tabela seguinte) |
 | `outfit.top` | 18 roupas (inclui `victorianDress`): `suit`, `hoodie`, `tshirt`, `polo`, `sweater`, `shirt`, `blazer`, `bomber`, `turtleneck`, `jersey`, `vest`, `cardigan`, `denimJacket`, `leatherJacket`, `flannel`, `labCoat`, `trackJacket` |
 | `outfit.topColor` | 16 cores (inclui `mauve`): `navy`, `black`, `grey`, `white`, `lilac`, `burgundy`, `coral`, `mustard`, `teal`, `orange`, `red`, `pink`, `camel`, `sky`, `denim` |
 | `outfit.preset` | 7 visuais prontos (a cabeça e a roupa): `mundodev`, `casual`, `streamer`, `sporty`, `tech`, `scientist` (a bata de laboratório), `biker` (o casaco de cabedal) |
-| `outfit.hair` / `hairColor` | 8 cabelos (`none`, `tuft`, `spiky`, `curly`, `sidePart`, `bun`, `mundodev-flame`, `wild`) e 7 cores — **só em humanoides** (`anchor`, `einstein`) |
-| `outfit.glasses` · `hat` · `headphones` | `none`, `round`, `square`, `sunglasses`, `mundodev-glasses` · `none`, `cap`, `capBackwards` · `none`, `over`, `headset`, `mundodev-headphones` |
+| `outfit.hair` / `hairColor` | 14 cabelos (`none`, `tuft`, `spiky`, `curly`, `sidePart`, `bun`, `mundodev-flame`, `wild`, `sweptBack`, `victorianBraids`, `neatPart`, `sideSwept`, `baldCrown`, `shortWaves`) e 7 cores — **só em humanoides** |
+| `outfit.glasses` · `hat` · `headphones` | `none`, `round`, `square`, `sunglasses`, `mundodev-glasses`, `wire`, `browline` · `none`, `cap`, `capBackwards`, `navyCap` · `none`, `over`, `headset`, `mundodev-headphones` |
 
-### 5. O elenco: 14 personagens, o mesmo corpo
+### 5. O elenco: 15 personagens, o mesmo corpo
 
 Todos partilham o corpo, as poses, as expressões, os visemas e as animações; muda o que se vê — o desenho do rosto, as cores, a forma da cabeça e os elementos presos a ela. O `movement.json` leva a **base** (o id abaixo); trocar de personagem não regenera nada.
 
@@ -178,6 +178,7 @@ Todos partilham o corpo, as poses, as expressões, os visemas e as animações; 
 | `monkey` | Macaco | `capybara` (máscara) · ponto de luz | orelhas de lado | acessórios sim, cabelo não |
 | `lion` | Leão | `capybara` · ponto de luz | juba, orelhas | óculos e auscultadores sim; **cabelo e boné não** (a juba) |
 | `einstein` | Einstein (retrato) | `portrait` (globo, íris, pálpebras, rugas, bigode) · pupila | — | tudo; sem cabelo no visual, o dele (`wild`, branco) |
+| `hopper` | Grace Hopper (retrato) | `portrait` (olhos fundos, pálpebras, rugas, maçãs) · pupila | — | tudo; a farda azul da Marinha, o boné `navyCap`, a meia-armação `browline` e o cabelo `shortWaves` vêm no `look` dela |
 
 A regra das **peças recusadas** é uma só e vale no desenho e nos avisos: pedida, uma peça que o personagem não veste fica de fora com aviso e o resto do visual mantém-se.
 
@@ -195,7 +196,8 @@ No estúdio, cada base dá **personas** do elenco (nome, estilos, voz): Índice,
 
 ### 6. O que o motor desenha (o catálogo de 2026-11-14)
 
-- **163 poses** (83 com ciclo próprio), 31 formas de luva e 13 objetos na mão, nos catorze personagens (v1.2.0: mais 30 poses — `pointDown`, `checkWatch`, `drumRoll`, `tada`, `groove`, `wipeBrow`… — e as mãos `spread`, `beckon`, `beak`, `rub`, `snap`). **11 poses novas**: `explainOneHand`, `explainWide`, `presentBoth`, `steeple` (mãos em tenda), `sizeWide`, `pointToSelf`, `brushOff`, `fingerWag`, `tapTemple`, `pointAside`, `raiseLevel` — `brushOff`, `fingerWag` e `tapTemple` com ciclo.
+- **163 poses** (83 com ciclo próprio), 31 formas de luva e 13 objetos na mão, nos quinze personagens (v1.2.0: mais 30 poses — `pointDown`, `checkWatch`, `drumRoll`, `tada`, `groove`, `wipeBrow`… — e as mãos `spread`, `beckon`, `beak`, `rub`, `snap`). **11 poses novas**: `explainOneHand`, `explainWide`, `presentBoth`, `steeple` (mãos em tenda), `sizeWide`, `pointToSelf`, `brushOff`, `fingerWag`, `tapTemple`, `pointAside`, `raiseLevel` — `brushOff`, `fingerWag` e `tapTemple` com ciclo.
+- **A Grace Hopper** (2026-12-02) — o retrato `hopper` e as peças da farda: o cabelo curto ondulado `shortWaves`, o boné 3D `navyCap` (a coroa alta, a pala voltada para cima em U, o cordão e as folhas douradas, o escudo e a águia) e a meia-armação `browline`; a farda de serviço azul da Marinha vem no `look` dela (gravata preta, botão dourado, fitas e placa). A haste dos óculos passa a seguir a altura dos olhos do rosto (`eyeLift`), o que acerta o ângulo em todos os rostos cujos olhos não estão à altura do âncora.
 - **Gestos de mesa «aula e conversa»** (2026-11-28) — 10 poses com os cotovelos pousados no tampo e a mão do lado do microfone aquém dele: `typeTable` (digitar no tampo, sem portátil), `pressKey` (carregar numa tecla: «aperto o Enter»), `pointScreenTable` (o dedo e os olhos no ecrã atrás da mesa: «a tela mostrou»), `askOpen` (a palma da dúvida: «e se…?»), `betThump` (o punho no tampo: «aposto»), `connectDots` (os indicadores a tocar-se: «é como…»), `putInside` (pôr dentro: «guardar no arquivo»), `moveOverTable` (levar para o outro lado), `riseTable` («subiu») e `xBlock` (os braços em X: «bloqueado») — todas com ciclo menos `xBlock`. `moveOver` e `raiseLevel` passam a fazer-se à mesa como `moveOverTable` e `riseTable`.
 - **Mãos de cinco dedos** refeitas, com a viragem da mão, braços e corpo refeitos.
 - **Digitar no portátil** — as 27 poses `laptop*` (três modelos: o portátil, o «alien» e o ThinkPad): as duas mãos digitam por trás da tampa ao ritmo de uma pessoa (cada tecla ≈ 116 ms carregada, ≈ 150–176 ms entre teclas dentro da palavra, ≈ 5,8 teclas/s), o clique e ler o ecrã com os olhos nele; o ciclo dura **enquanto a pose durar** e o portátil entra e sai pelo colo. Com o portátil na mesa, **o rato está sempre à vista**.

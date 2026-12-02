@@ -8,7 +8,7 @@ export declare function frameOutline(glasses: 'square' | 'mundodev-glasses', cx:
     outer: Point[];
     hole: Point[];
 };
-export declare function templePoints(glasses: Exclude<GlassesId, 'none'>, s: -1 | 1, shift?: Point): TubePoint[];
+export declare function templePoints(glasses: Exclude<GlassesId, 'none'>, s: -1 | 1, shift?: Point, eyeLift?: number): TubePoint[];
 export declare function lateralFace(view: OutfitView, s: -1 | 1): Point[];
 export declare function templeRegions(view: OutfitView, glasses: Exclude<GlassesId, 'none'>, s: -1 | 1, points?: readonly TubePoint[]): Array<Point[] | null>;
 export declare function glassesItems(view: OutfitView, glasses: GlassesId, phones?: boolean): OutfitItem[];
