@@ -34,6 +34,8 @@ export interface SuitTone {
         base: string;
         shade: string;
     } | undefined;
+    necktab?: boolean | undefined;
+    navyInsignia?: boolean | undefined;
 }
 export interface TorsoProps {
     turn: number;

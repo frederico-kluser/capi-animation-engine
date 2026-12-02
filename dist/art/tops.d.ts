@@ -43,6 +43,7 @@ export type ChestBadgeId = 'tux';
 export interface CharacterWardrobe {
     suit?: {
         color: TopColorId;
+        jacketTone?: TopTone;
         tie: {
             base: string;
             shade: string;
@@ -53,6 +54,9 @@ export interface CharacterWardrobe {
             base: string;
             shade: string;
         };
+        button?: string;
+        necktab?: boolean;
+        navyInsignia?: boolean;
     };
     badge?: ChestBadgeId;
 }

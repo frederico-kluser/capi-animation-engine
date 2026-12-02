@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+
+- **A Grace Hopper**: um retrato novo (`hopper`) e as peças da farda — o cabelo curto ondulado `shortWaves`, o
+  boné 3D `navyCap` (a coroa alta, a pala voltada para cima em U, o cordão e as folhas douradas, o escudo e a
+  águia) e a meia-armação `browline`; a farda de serviço azul da Marinha vem no `look` dela (gravata preta,
+  botão dourado, fitas e placa). 15 personagens no total.
+- **A haste dos óculos segue a altura dos olhos**: `templePoints` passa a aceitar o deslocamento vertical do
+  rosto (`eyeLift`) e a dobra da haste deixa de cair na diagonal nos retratos e nas famílias de animais; o
+  âncora não muda (0).
+
 ## [1.2.0] - 2026-11-26
 
 Sincronizado com o código do capi-animation-studio (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.

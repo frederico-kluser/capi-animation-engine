@@ -36,7 +36,7 @@ import { EXPRESSIONS, MOUTHS, POSES, POSE_LOOPS } from '../dist/presets/index.js
 import { FACTORY_SCENARIOS } from '../dist/presets/scenarios.js';
 import { HEAD_SHAPES } from '../dist/presets/head-shapes.js';
 import { CHARACTER_EXTRAS, CHARACTER_IDS, FACE_KIT_IDS, WEARABLE_SLOTS } from '../dist/contracts/character.js';
-import { HAIR_COLOR_IDS, HAIR_IDS, TOP_IDS, TOP_COLOR_IDS, OUTFIT_PRESET_IDS } from '../dist/contracts/outfit.js';
+import { GLASSES_IDS, HAIR_COLOR_IDS, HAIR_IDS, HAT_IDS, TOP_IDS, TOP_COLOR_IDS, OUTFIT_PRESET_IDS } from '../dist/contracts/outfit.js';
 import { FOOD_PROP_IDS } from '../dist/contracts/pose.js';
 import { DIRECTOR_IDS } from '../dist/core/decide/director/ids.js';
 import { THUMB_FONT } from '../dist/core/thumbs/type.js';
@@ -321,7 +321,7 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
   });
 
   it('o catálogo de 2026-11-28 (v1.2.0): 14 personagens, 163 poses, 83 ciclos, 31 mãos e a Capi redesenhada', () => {
-    assert.deepEqual([...CHARACTER_IDS], ['anchor', 'capybara', 'donkey', 'dog', 'cat', 'parrot', 'monkey', 'lion', 'einstein', 'torvalds', 'lovelace', 'turing', 'unclebob', 'knuth']);
+    assert.deepEqual([...CHARACTER_IDS].slice(0, 14), ['anchor', 'capybara', 'donkey', 'dog', 'cat', 'parrot', 'monkey', 'lion', 'einstein', 'torvalds', 'lovelace', 'turing', 'unclebob', 'knuth'], 'os catorze de 2026-11-28, pela mesma ordem');
     for (const id of ['torvalds', 'lovelace', 'turing', 'unclebob', 'knuth']) {
       assert.equal(CHARACTERS[id].face, 'portrait', `${id} é um retrato`);
       assert.equal(CHARACTERS[id].humanoid, true, `${id} é humanoide`);
@@ -356,6 +356,27 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
     }
   });
 
+  it('o catálogo de 2026-12-02 (v1.3.0): 15 personagens e a Grace Hopper com as peças da Marinha', () => {
+    assert.deepEqual([...CHARACTER_IDS], ['anchor', 'capybara', 'donkey', 'dog', 'cat', 'parrot', 'monkey', 'lion', 'einstein', 'torvalds', 'lovelace', 'turing', 'unclebob', 'knuth', 'hopper'], 'os quinze, pela mesma ordem');
+    assert.equal(CHARACTERS.hopper.face, 'portrait', 'a Hopper é um retrato');
+    assert.equal(CHARACTERS.hopper.eyes, 'pupil');
+    assert.equal(CHARACTERS.hopper.humanoid, true, 'a Hopper é humanoide');
+    assert.deepEqual(CHARACTERS.hopper.extras, [], 'a Hopper não tem extras presos à cabeça');
+    for (const id of ['shortWaves']) assert.ok(HAIR_IDS.includes(id), `cabelo ${id}`);
+    for (const id of ['navyCap']) assert.ok(HAT_IDS.includes(id), `chapéu ${id}`);
+    for (const id of ['browline']) assert.ok(GLASSES_IDS.includes(id), `óculos ${id}`);
+    // o look dela veste as três peças da ficha (o cabelo curto ondulado, o boné e a meia-armação) quando não se pede nada
+    const look = outfitFor({ hair: 'none', hat: 'none', glasses: 'none' }, 'hopper');
+    assert.equal(look.hair, 'shortWaves');
+    assert.equal(look.hat, 'navyCap');
+    assert.equal(look.glasses, 'browline');
+    // e é determinística nas poses de quem ensina e de quem aprende
+    for (const pose of ['idle', 'explain', 'tabletRead']) {
+      const input = { character: 'hopper', pose, expression: 'friendly', frame: 41, fps: 60 };
+      assert.deepEqual(resolveAnchor(input), resolveAnchor(input), `hopper ${pose} determinístico`);
+    }
+  });
+
   it('compila e amostra timelines a 60fps com compileTimeline e sampleTimeline', () => {
     const compiled = compileTimeline(SAMPLE_TALK_MOVEMENT.timeline);
     assert.equal(compiled.__compiled, true);
@@ -376,7 +397,7 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
 });
 
 describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', () => {
-  it('dist/ contém exatamente 447 ficheiros .js ofuscados, 446 .d.ts e zero .map/.ts/.tsx', () => {
+  it('dist/ contém exatamente 448 ficheiros .js ofuscados, 447 .d.ts e zero .map/.ts/.tsx', () => {
     const files = walkFiles(DIST_DIR);
     const jsFiles = files.filter((f) => f.endsWith('.js'));
     const dtsFiles = files.filter((f) => f.endsWith('.d.ts'));
@@ -385,9 +406,9 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
       (f) => (f.endsWith('.ts') && !f.endsWith('.d.ts')) || f.endsWith('.tsx')
     );
 
-    // 2026-11-28: + core/news/run-name e presets/drafts/table-drafts (eram 445 e 444)
-    assert.equal(jsFiles.length, 447, 'esperados 447 ficheiros .js em dist/');
-    assert.equal(dtsFiles.length, 446, 'esperados 446 ficheiros .d.ts em dist/');
+    // 2026-12-02: + art/portraits/hopper (eram 447 e 446)
+    assert.equal(jsFiles.length, 448, 'esperados 448 ficheiros .js em dist/');
+    assert.equal(dtsFiles.length, 447, 'esperados 447 ficheiros .d.ts em dist/');
     assert.equal(mapFiles.length, 0, 'zero ficheiros .map permitidos em dist/');
     assert.equal(rawTsFiles.length, 0, 'zero ficheiros .ts/.tsx crus permitidos em dist/');
 
