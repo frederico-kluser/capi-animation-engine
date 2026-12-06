@@ -1,7 +1,8 @@
-export declare const CONTENT_LANGUAGE_IDS: readonly ['pt-BR', 'en', 'es', 'fr', 'de', 'it', 'ja', 'ko', 'hi', 'id'];
+export declare const CONTENT_LANGUAGE_IDS: readonly ['en', 'pt-BR', 'es', 'zh', 'fr', 'de', 'it', 'ja', 'ko', 'hi', 'id'];
 export type ContentLanguageId = (typeof CONTENT_LANGUAGE_IDS)[number];
 export declare const SOURCE_LANGUAGE: ContentLanguageId;
 export declare const DEFAULT_TARGET_LANGUAGES: readonly ContentLanguageId[];
+export declare const DEFAULT_AUDIO_TRACK_LANGUAGES: readonly ContentLanguageId[];
 export interface LanguageTexts {
     watchNext: string;
     otherLanguages: string;

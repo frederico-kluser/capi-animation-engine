@@ -109,6 +109,8 @@ export { REVIEW_DEFAULTS, REVIEW_REACT_TRACK, REVIEW_SCRIPT_FIELDS, REVIEW_SCRIP
 export type { CommentaryWord, CompileReviewOptions, NormalizeReviewOptions, NormalizedReviewBlock, NormalizedReviewTurn, OverlayReactionsOptions, OverlayWatchOptions, PlanReviewTimelineOptions, PodcastBlockSpan, PodcastReviewBlock, ReviewBlockTiming, ReviewCommentaryShot, ReviewCropOptions, ReviewFrameOptions, ReviewScriptCheck, ReviewSeatFootprint, ReviewShotView, ReviewShotsInput, ReviewSpan, ReviewStageNumbers, SubtitleBuildOptions, } from './core/review/index.js';
 export * from './contracts/capture.js';
 export * from './core/capture/index.js';
+export { VoiceLipsync, mouthFromVoiceMouth } from './core/live/lipsync.js';
+export type { LipsyncFrame, VoiceLipsyncOptions } from './core/live/lipsync.js';
 export * from './contracts/tutorial.js';
 export * from './core/tutorial/index.js';
 export { reviewSpecLayout } from './core/review/compile.js';

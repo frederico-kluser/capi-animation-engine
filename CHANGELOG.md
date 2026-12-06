@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Sincronizado com o código do **capi-animation-studio** (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.
+**Inclui também o catálogo da v1.2.0** (a Grace Hopper e as peças da Marinha, os cinco retratos novos, as mãos de
+cinco dedos, as poses de mesa «aula e conversa», as notícias, o curso automático e as miniaturas de aula), porque a
+v1.2.0 ficou no repositório e **não chegou ao npm**: quem instala recebe tudo o que o estúdio tem hoje.
+
+### Features
+
+- **Lipsync ao vivo (o microfone → a boca)** — o módulo pronto e testado do modo ao vivo:
+  - **raiz** (`capi-animation-engine`): `VoiceLipsync` (o núcleo puro — `push(amostras, instanteMs)` → nível, chão de
+    ruído, pico e a boca) e `mouthFromVoiceMouth` (os três números 0–1 → a geometria `Partial<MouthShape>` que o
+    `<Anchor mouth={…}>` desenha); `analyzeVoiceFrame` e `VoiceMouth` continuam abertos a quem só quer os números;
+  - **`./web`**: `openMicrophone()` (`getUserMedia` + `AudioContext` + `AnalyserNode`, sem realimentação),
+    `createAnalyserLipsync(analyser)` (o `read(instanteMs)` de cada frame), `startMicrophoneLipsync()` (sem React) e
+    `useMicrophoneLipsync()` (o hook: `start`/`stop`/`frame`/`running`/`error`, a ~30 fps, com limpeza ao desmontar);
+  - **`<AnchorMic>`**: o componente pronto a usar — um `<Anchor>` vivo (respiração e piscadas) com a boca do
+    microfone quando `started`/`autoStart`, mais `onFrame`/`onError`; em SSR desenha em repouso sem tocar em
+    `window`/`navigator`. O microfone exige um gesto do utilizador e um contexto seguro (https/localhost), e o som
+    não sai do browser.
+- **`canAudioTrack(language)`** (`core/dub`): diz se uma língua pode entrar como faixa de áudio (as do
+  `CONTENT_LANGUAGE_IDS`, incluindo as não latinas) — a dobragem do vídeo continua só para escrita latina.
+- **Chinês (`zh`) nas línguas do canal**: `CONTENT_LANGUAGES.zh` (`中文（简体）`, `zh-CN` no YouTube) e `'zh'` no
+  `CONTENT_LANGUAGE_IDS`; `DEFAULT_AUDIO_TRACK_LANGUAGES = ['pt-BR', 'es', 'zh']` e
+  `DEFAULT_TARGET_LANGUAGES = ['pt-BR', 'es']`.
+- **Faixas de áudio com encaixe no tempo** (`core/dub/timing`): a previsão por caracteres/s, a prova, o veredito do
+  ritmo (±25 %), os prompts com o tempo de cada fala e a calibração por voz — o motor do processo de cada vídeo do
+  estúdio.
+
+### Changed
+
+- **O canal passou a inglês**: `SOURCE_LANGUAGE` = `'en'` (era `pt-BR`) e o `CONTENT_LANGUAGE_IDS` começa em `en`;
+  os pedidos-padrão do «Criar»/podcast/review, os capítulos de reserva do YouTube (`Opening` / `Part N`) e as
+  hashtags de reserva (`#CapiStudy #Programming #AI`) estão em inglês; o rótulo do formato `critique` passou a
+  «Review» e a miniatura da aula diz «Lesson N». Quem dependia dos textos/defaults em português deve fixar a língua
+  nos pedidos.
+- `dist/`: **451 módulos `.js` ofuscados e 450 `.d.ts`** (eram 448 e 447).
+- A haste dos óculos segue a altura dos olhos do rosto (`templePoints(..., eyeLift)`) — o âncora não muda (0).
+
+### Fixed
+
+- As impressões digitais dos motores da review e os testes do canal foram alinhados com o código atual do estúdio.
+
 ## [1.2.0] - 2026-12-02
 
 Sincronizado com o código do capi-animation-studio (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.

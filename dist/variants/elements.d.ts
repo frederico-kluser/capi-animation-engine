@@ -1,6 +1,6 @@
 import { type ElementKey, type VariantKind } from '../contracts/variant.js';
 export declare const DEMO_SCRIPT_ELEMENT = "demo";
-export declare const SKILL_EXAMPLES_DIR = ".agents/anchor-animation-agent-skill/examples";
+export declare const GUIDE_EXAMPLES_DIR = "docs/coala-skills/animacao/examples";
 export interface VariantElementInfo {
     kind: VariantKind;
     element: string;
