@@ -1,12 +1,14 @@
 ---
 name: capi-engine-agent-skill
-version: "1.1.0"
+version: "1.3.0"
 description: >-
   Skill ÚNICA e GLOBAL do motor capi-animation-engine (no npm: npm install capi-animation-engine):
   instala e configura o motor vetorial React/SVG a 60 fps em qualquer projeto web (<AnchorLivePlayer>,
-  <Anchor>, <AnchorPlayer>, Remotion), com os 9 personagens (âncora, capivara, burro, cachorro, gato,
-  papagaio, macaco, leão e o retrato do Einstein), e chama LOCALMENTE o estúdio (capi-animation-studio /
-  animated-chaneel) pelo terminal com TODAS as opções, vozes, tons, roupas, cenários e prompts para gerar
+  <Anchor>, <AnchorPlayer>, Remotion), com os 15 personagens (o âncora, oito animais e sete retratos —
+  Einstein, Torvalds, Lovelace, Turing, Uncle Bob, Knuth e a Grace Hopper) e o LIPSYNC AO VIVO com o
+  microfone (<AnchorMic>, useMicrophoneLipsync, VoiceLipsync), e chama LOCALMENTE o estúdio
+  (capi-animation-studio / animated-chaneel) pelo terminal com TODAS as opções, vozes, tons, roupas,
+  cenários e prompts para gerar
   tanto o BRUTO EM JSON CRIPTOGRAFADO (movement.json AEAD ChaCha20-ARX com o ÁUDIO .m4a EMBUTIDO dentro
   do próprio JSON criptografado, sem precisar de HTML pré-renderizado nem de ficheiro de áudio
   externo) quanto vídeos renderizados (.mp4/.webm/.mov) ou vistas seladas; refaz e valida o pacote a
@@ -40,7 +42,7 @@ S=~/.agents/skills/capi-engine-agent-skill/scripts/capi-engine.sh
 | `$S movement --from out/talk/<execução> --out ./movement.json [opções]` | Re-exporta uma execução já existente para `movement.json` encriptado com áudio embutido (permite trocar `--character`, `--outfit`, `--scenario`, `--short` a custo zero). | **Não** |
 | `$S video "A fala." --out ./video.mp4 [opções]` | Gera e renderiza o **vídeo bruto (`.mp4` / `.webm` / `.mov`)** pelo estúdio local (também aceita `--script <roteiro.json>`, `--video <review.mp4>` ou `--from <execução>`). | Sim (no `--from`, só renderiza) |
 | `$S view "A fala." --out ./pasta-vista [opções]` | Gera a vista selada (`anchor-view.js`) e valida com `$S check <pasta-vista>`. | Sim |
-| `$S build-engine` | Compila `packages/anchor` no estúdio, ofusca os 353 módulos JS (AST scramble + Terser), sincroniza o `dist/` e os assets (`assets/fonts`) para o repositório do motor (`../capi-animation-engine`, ou `CAPI_ENGINE_REPO`) e roda `lint` + `test`. O build é determinístico: sem mudanças em `packages/anchor`, o `dist/` fica byte a byte igual. | Não |
+| `$S build-engine` | Compila `packages/anchor` no estúdio, ofusca os **451** módulos JS (AST scramble + Terser), sincroniza o `dist/` e os assets (`assets/fonts`) para o repositório do motor (`../capi-animation-engine`, ou `CAPI_ENGINE_REPO`) e roda `lint` + `test`. O build é determinístico: sem mudanças em `packages/anchor`, o `dist/` fica byte a byte igual (os `.d.ts` legíveis também são sincronizados). | Não |
 | `$S list` | Lista todas as execuções prontas em `out/talk`, `out/podcast` e `out/review`. | Não |
 | `$S voices` · `tones` · `outfits` · `scenarios` · `characters` · `profiles` · `models` | Lista todas as opções disponíveis no estúdio. | Não |
 | `$S help` | Mostra a ajuda completa com todas as flags de geração, voz, corpo, câmara e exportação. | Não |
@@ -113,6 +115,53 @@ export function CapiStage({
 
 Mais detalhes de API (`encryptMovementData`, `embedAudioInMovement`, `extractEmbeddedAudio`, `<Anchor>`, `<AnchorPlayer>`, Remotion): lê [`references/web-integration.md`](references/web-integration.md).
 
+### Passo 3 — Lipsync ao vivo: o microfone mexe a boca (`<AnchorMic>`)
+
+Além de ler um `movement.json`, o motor sabe **ouvir**. O módulo de lipsync ao vivo (novo na v1.3.0) abre o
+microfone, analisa o som a cada frame e move a boca do boneco — é o mesmo núcleo do modo ao vivo do estúdio
+(`core/capture/voice`), pronto a usar num site:
+
+```tsx
+// O componente: um <Anchor> vivo (respiração e piscadas) com a boca do microfone.
+// `started` vem de um clique (os browsers exigem um gesto) e o contexto tem de ser seguro (https/localhost).
+import { AnchorMic } from 'capi-animation-engine/web';
+
+const [microfone, setMicrofone] = useState(false);
+const [aviso, setAviso] = useState<string | null>(null);
+
+<button onClick={() => (microfone ? setMicrofone(false) : setMicrofone(true))}>{microfone ? 'Parar' : 'Falar'}</button>
+<AnchorMic character="hopper" outfit={{ top: 'suit', topColor: 'navy' }} started={microfone} onError={setAviso} />;
+{aviso ? <p>{aviso}</p> : null}
+```
+
+```tsx
+// …ou o hook, para controlar a boca na tua própria cena (o `mouth` é um Partial<MouthShape>):
+import { useMicrophoneLipsync } from 'capi-animation-engine/web';
+import { Anchor } from 'capi-animation-engine';
+
+const mic = useMicrophoneLipsync({ sensitivity: 0.6 });
+<Anchor character="anchor" pose="explain" mouth={mic.frame?.mouth} />;
+// mic.start() num onClick; mic.stop() no fim; mic.running, mic.error, mic.frame?.{open,round,wide,active,level}
+```
+
+```ts
+// …ou sem React (canvas, WebGL): só os números, no teu relógio.
+import { openMicrophone, createAnalyserLipsync } from 'capi-animation-engine/web';
+
+const microphone = await openMicrophone(); // getUserMedia + AudioContext + AnalyserNode (sem realimentação)
+const lipsync = createAnalyserLipsync(microphone.analyser);
+// a cada frame: const frame = lipsync.read(performance.now());
+// frame: { open, round, wide, active, level, floorDb, peakDb, mouth }
+microphone.stop(); // no fim: fecha as faixas e o contexto
+```
+
+O núcleo puro também está na entrada raiz: **`VoiceLipsync`** (`push(amostras, instanteMs)` → o frame com a boca) e
+**`mouthFromVoiceMouth`** (os três números 0–1 → a geometria `Partial<MouthShape>` do `<Anchor mouth={…}>`).
+O adaptador `/web` traz `openMicrophone`, `createAnalyserLipsync`, `startMicrophoneLipsync` (sem React),
+`useMicrophoneLipsync` (o hook, ~30 fps) e o `<AnchorMic>`; o microfone exige gesto do utilizador e contexto
+seguro, o `<AnchorMic>` **não abre sozinho** e em SSR desenha em repouso (sem tocar em `window`/`navigator`).
+Detalhe completo em [`references/web-integration.md` §5](references/web-integration.md).
+
 ---
 
 ## 3. Gerar `movement.json` (com áudio embutido) ou Vídeo `.mp4` pelo Terminal
@@ -143,7 +192,7 @@ RUNS_NO_GIT=1 $S movement "Texto de teste rápido." \
 $S movement --from out/talk/<execução> --character einstein --short --out ./public/capi/short.movement.json --json
 ```
 
-O `--character` do `movement` (e do `view`) aceita a **base** — `anchor`, `capybara`, `donkey`, `dog`, `cat`, `parrot`, `monkey`, `lion`, `einstein`. As **personas do elenco** (`indice`, `capi`, `burro`, `cachorro`, `gato`, `papagaio`, `macaco`, `leao`, `albert-einstein` — a base com a voz, os estilos e o visual delas) entram pelo `talk` do estúdio (`$S video "…" --character leao`); para levar uma persona ao site, gera-se a fala assim e reexporta-se a execução com `$S movement --from out/talk/<execução> --out …`.
+O `--character` do `movement` (e do `view`) aceita a **base** — as 15: `anchor`, `capybara`, `donkey`, `dog`, `cat`, `parrot`, `monkey`, `lion` (animais e o âncora) e os retratos `einstein`, `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth`, `hopper` (a Grace Hopper). As **personas do elenco** (`indice`, `capi`, `burro`, `cachorro`, `gato`, `papagaio`, `macaco`, `leao`, `albert-einstein`, `linus-torvalds`, `ada-lovelace`, `alan-turing`, `uncle-bob`, `donald-knuth`, `grace-hopper` — a base com a voz, os estilos e o visual delas) entram pelo `talk` do estúdio (`$S video "…" --character grace-hopper`); para levar uma persona ao site, gera-se a fala assim e reexporta-se a execução com `$S movement --from out/talk/<execução> --out …`.
 
 ### B. Gerar o vídeo renderizado (`.mp4` / `.webm` / `.mov`)
 
@@ -162,11 +211,11 @@ $S video --from out/talk/<execução> --format mp4 --out ./out-video.mp4
 | Categoria | Flags principais | Como listar valores |
 | :--- | :--- | :--- |
 | **Entrada** | `"<fala>"` · `--text-file <txt>` · `--audio <voz.m4a>` (+ `--transcript "..."`) · `--script <podcast.json>` · `--from <execução>` | `$S list` |
-| **Personagem** | `--character anchor\|capybara\|donkey\|dog\|cat\|parrot\|monkey\|lion\|einstein` (a base) · no `video`/`talk` também as personas `indice\|capi\|burro\|cachorro\|gato\|papagaio\|macaco\|leao\|albert-einstein` | `$S characters` |
+| **Personagem** | `--character anchor\|capybara\|donkey\|dog\|cat\|parrot\|monkey\|lion\|einstein\|torvalds\|lovelace\|turing\|unclebob\|knuth\|hopper` (as 15 bases) · no `video`/`talk` também as personas `indice\|capi\|burro\|cachorro\|gato\|papagaio\|macaco\|leao\|albert-einstein\|linus-torvalds\|ada-lovelace\|alan-turing\|uncle-bob\|donald-knuth\|grace-hopper` | `$S characters` |
 | **Voz e Tom** | `--voice <id>` · `--tone animado\|amigavel\|serio\|calmo\|urgente…` · `--emotion on\|off` · `--vary-voice` · `--tts-model <id>` | `$S voices` · `$S tones` · `$S models` |
 | **Prompts de Corpo/Câmara** | `--body "<instruções para o planeador de gestos>"` · `--plan <plan.json>` · `--samples <n>` · `--seed <n>` · `--no-camera` | `$S help` |
 | **Quem escolhe gestos, cara e câmara** | `--director jev` (a omissão desde 2026-11-03: o Jev decide frase a frase, ≈ 0,4 s por frase) · `--director llm` (os prompts do modelo) | `$S help` |
-| **Visual (Outfit)** | `--outfit mundodev\|casual\|streamer\|sporty\|tech\|scientist\|biker\|none` · `--top <roupa>` (17: `suit`, `hoodie`, `tshirt`, `polo`, `sweater`, `shirt`, `blazer`, `bomber`, `turtleneck`, `jersey`, `vest`, `cardigan`, `denimJacket`, `leatherJacket`, `flannel`, `labCoat`, `trackJacket`) · `--top-color <cor>` (15) · `--glasses <id>` · `--headphones <id>` · `--hat <id>` · `--hair <id>` (8, com `wild` — desgrenhado) · `--hair-color <cor>` (7, com `white`); o cabelo só serve a humanoides (`anchor`, `einstein`) e o leão recusa o boné | `$S outfits` |
+| **Visual (Outfit)** | `--outfit mundodev\|casual\|streamer\|sporty\|tech\|scientist\|biker\|none` · `--top <roupa>` (18, inclui `victorianDress`) · `--top-color <cor>` (16, inclui `mauve`) · `--glasses <id>` (7, inclui `wire` e `browline`) · `--headphones <id>` · `--hat <id>` (4, inclui `navyCap`) · `--hair <id>` (14, com `wild`, `shortWaves` e os penteados vitorianos) · `--hair-color <cor>` (10, inclui `ash`, `deepBrown` e `ivory`); o cabelo e o boné só servem a humanoides (o âncora e os sete retratos) e o leão recusa o boné | `$S outfits` |
 | **Fundo e Cenário** | `--bg transparent\|studio\|chroma\|<imagem\|vídeo>` · `--bg-color #hex` · `--scenario <id\|none>` | `$S scenarios` |
 | **Formato e Legendas** | `--profile video\|short` (`--short` = 9:16 vertical) · `--aspect 16:9\|9:16\|1:1\|4:5` · `--captions auto\|lines\|karaoke\|off` · `--fps <n>` | `$S profiles` |
 | **Controlo e Custo** | `--dry-run` · `--no-llm` · `--fake-tts` · `--json` · `--force` | — |
@@ -176,6 +225,38 @@ Guia completo de todas as flags e prompts: [`references/cli-options.md`](referen
 ---
 
 ## 4. O que há de novo no motor
+
+### v1.3.0 — 2026-12-06: o lipsync ao vivo e o canal em inglês
+
+- **Lipsync ao vivo (o microfone → a boca)** — o módulo pronto e testado: `VoiceLipsync` e `mouthFromVoiceMouth`
+  na raiz (o núcleo puro) e, no `./web`, `openMicrophone`, `createAnalyserLipsync`, `startMicrophoneLipsync` (sem
+  React), `useMicrophoneLipsync` (o hook) e o **`<AnchorMic>`** (o componente: um `<Anchor>` vivo com a boca do
+  microfone; `started`/`autoStart`, `onFrame`, `onError`). Exige gesto do utilizador e contexto seguro; em SSR
+  desenha em repouso. (Ver o Passo 3, acima.)
+- **O canal passou a inglês** — `SOURCE_LANGUAGE = 'en'`, `DEFAULT_TARGET_LANGUAGES = ['pt-BR', 'es']` e os
+  pedidos/packaging de reserva em inglês; o chinês entrou nas línguas (`CONTENT_LANGUAGE_IDS` com `'zh'` e
+  `CONTENT_LANGUAGES.zh`); o rótulo do formato `critique` é «Review» e a miniatura da aula diz «Lesson N».
+- **`canAudioTrack(language)`** (`core/dub`): as línguas que podem entrar como faixa de áudio (todas, incluindo as
+  não latinas); a dobragem do vídeo continua só para escrita latina.
+- **Faixas de áudio com encaixe no tempo** (`core/dub/timing`): previsão por caracteres/s, prova, veredito do ritmo
+  (±25 %), prompts com o tempo e calibração por voz — o motor do processo de cada vídeo do estúdio.
+- `dist/`: **451 módulos `.js` e 450 `.d.ts`** (eram 448 e 447).
+
+> **No npm, esta versão traz também tudo o que ficou na v1.2.0** (a Grace Hopper e as peças da Marinha, os cinco
+> retratos novos, as 163 poses, as mãos e as poses de mesa, as notícias, o curso automático e as miniaturas de
+> aula): a v1.2.0 ficou no repositório e não chegou ao registo, por isso quem instala 1.3.0 recebe o catálogo todo.
+
+### v1.2.0 — 2026-12-02: a Grace Hopper e o catálogo todo
+
+- **A Grace Hopper** (o retrato `hopper`) e as peças da farda: o cabelo curto ondulado `shortWaves`, o boné 3D
+  `navyCap` (a coroa alta, a pala voltada para cima em U, o cordão e as folhas douradas, o escudo e a águia) e a
+  meia-armação `browline`; a farda azul da Marinha vem no `look` dela (gravata preta, botão dourado, fitas e placa).
+- **Cinco retratos novos** — `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth` (15 personagens no total, com o
+  Einstein) — e a **haste dos óculos segue a altura dos olhos** (`templePoints(..., eyeLift)`; o âncora não muda).
+- **163 poses (83 com ciclo)**, 31 formas de luva, 13 objetos na mão, 29 expressões e 24 bocas; as **10 poses de
+  mesa «aula e conversa»** (`typeTable`, `pressKey`, `pointScreenTable`, `askOpen`, `betThump`, `connectDots`,
+  `putInside`, `moveOverTable`, `riseTable`, `xBlock`), a Capi redesenhada (pelagem esculpida, olho anime), as
+  notícias, o curso automático, as miniaturas de aula e a visita (um convidado histórico na TV).
 
 ### v1.1.0 — o estúdio de 2026-11-14 (o primeiro no npm)
 
@@ -205,7 +286,7 @@ Tudo isto já vem no `dist/` deste repositório (`$S build-engine` refaz-o a par
 
 ## 5. Manter o Symlink Global em Todas as Raízes
 
-Esta skill vive no repositório do motor (`~/Projects/capi-animation-engine/skills/capi-engine-agent-skill`), com symlink em `~/Agent-Skills/capi-engine-agent-skill` e nas raízes globais de agentes (`~/.agents/skills`, `~/.claude/skills`, … — as mesmas da `tavily-agent-skill`):
+Esta skill vive **no repositório do motor** (`skills/capi-engine-agent-skill`), com symlink em `~/Agent-Skills/capi-engine-agent-skill` e nas raízes globais de agentes (`~/.agents/skills`, `~/.claude/skills`, … — as mesmas da `tavily-agent-skill`). O caminho do repositório muda com a máquina: no Acer/Windows é `%USERPROFILE%\Projects\capi-animation-engine`, no Acer/Linux e nos agentes de código é `~/Projects/capi-animation-engine`, e no Mac mini é `/Volumes/Ext2TB/Projects/capi-animation-engine` (o clone do estúdio é o `animated-chaneel` ao lado).
 
 ```bash
 ~/Projects/capi-animation-engine/skills/capi-engine-agent-skill/scripts/link-skill-global.sh

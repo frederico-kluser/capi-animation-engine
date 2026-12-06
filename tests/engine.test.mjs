@@ -33,6 +33,7 @@ import { compileTimeline, sampleTimeline } from '../dist/core/timeline/index.js'
 import { CHARACTERS, outfitFor, refusedSlots, resolveCharacter, wearsSlot } from '../dist/presets/characters.js';
 import { STOCK_PERSONAS } from '../dist/presets/cast.js';
 import { EXPRESSIONS, MOUTHS, POSES, POSE_LOOPS } from '../dist/presets/index.js';
+import { VoiceLipsync, mouthFromVoiceMouth } from '../dist/core/live/lipsync.js';
 import { FACTORY_SCENARIOS } from '../dist/presets/scenarios.js';
 import { HEAD_SHAPES } from '../dist/presets/head-shapes.js';
 import { CHARACTER_EXTRAS, CHARACTER_IDS, FACE_KIT_IDS, WEARABLE_SLOTS } from '../dist/contracts/character.js';
@@ -214,7 +215,7 @@ describe('capi-animation-engine · Encriptação AEAD ChaCha20-ARX (movement.jso
     assert.equal(withAudio.audio.dataBase64, 'AAAAGGZ0eXBNNEEg');
   });
 
-  it('o movement.json leva qualquer um dos 9 personagens (cifrado, sem o nome em claro)', () => {
+  it('o movement.json leva qualquer um dos 15 personagens (cifrado, sem o nome em claro)', () => {
     for (const character of CHARACTER_IDS) {
       const envelope = encryptMovementData({ ...SAMPLE_TALK_MOVEMENT, character }, { seedHint: `elenco-${character}` });
       assert.equal(JSON.stringify(envelope).includes(`"${character}"`), false, `"${character}" não pode ir em claro`);
@@ -397,7 +398,7 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
 });
 
 describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', () => {
-  it('dist/ contém exatamente 448 ficheiros .js ofuscados, 447 .d.ts e zero .map/.ts/.tsx', () => {
+  it('dist/ contém exatamente 451 ficheiros .js ofuscados, 450 .d.ts e zero .map/.ts/.tsx', () => {
     const files = walkFiles(DIST_DIR);
     const jsFiles = files.filter((f) => f.endsWith('.js'));
     const dtsFiles = files.filter((f) => f.endsWith('.d.ts'));
@@ -407,8 +408,9 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
     );
 
     // 2026-12-02: + art/portraits/hopper (eram 447 e 446)
-    assert.equal(jsFiles.length, 448, 'esperados 448 ficheiros .js em dist/');
-    assert.equal(dtsFiles.length, 447, 'esperados 447 ficheiros .d.ts em dist/');
+    // 2026-12-06: + core/live/lipsync, adapters/web/mic-lipsync e core/dub/timing (o lipsync ao vivo e as faixas)
+    assert.equal(jsFiles.length, 451, 'esperados 451 ficheiros .js em dist/');
+    assert.equal(dtsFiles.length, 450, 'esperados 450 ficheiros .d.ts em dist/');
     assert.equal(mapFiles.length, 0, 'zero ficheiros .map permitidos em dist/');
     assert.equal(rawTsFiles.length, 0, 'zero ficheiros .ts/.tsx crus permitidos em dist/');
 
@@ -421,6 +423,44 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
         `sourceMappingURL proibido em ${jsFile}`
       );
     }
+  });
+});
+
+describe('capi-animation-engine · Lipsync ao vivo (o microfone → a boca)', () => {
+  /** Um tom puro de 2048 amostras (o mesmo caso previsível dos testes do estúdio). */
+  const tone = (freq, amplitude, n = 2048, rate = 48000) =>
+    Float32Array.from({ length: n }, (_, i) => amplitude * Math.sin((2 * Math.PI * freq * i) / rate));
+
+  it('no repouso a boca é a `rest` do catálogo; abrir desce a borda de baixo', () => {
+    assert.deepEqual({ ...mouthFromVoiceMouth({ open: 0, round: 0, wide: 0 }) }, { w: 26, corner: -5, top: 3, bottom: 3 });
+    const open = mouthFromVoiceMouth({ open: 1, round: 0, wide: 0 });
+    assert.ok(open.bottom > 30, 'a boca aberta desce a borda de baixo');
+    // redondo estreita (O/U), esticado alarga (E/I)
+    assert.ok(mouthFromVoiceMouth({ open: 0.6, round: 1, wide: 0 }).w < mouthFromVoiceMouth({ open: 0.6, round: 0, wide: 1 }).w);
+  });
+
+  it('o `VoiceLipsync`: um tom forte abre a boca e ativa-o; o silêncio fecha', () => {
+    const lipsync = new VoiceLipsync({ sampleRate: 48000 });
+    const loud = tone(220, 0.5);
+    let frame = lipsync.push(loud, 33);
+    for (let t = 66; t <= 33 * 12; t += 33) frame = lipsync.push(loud, t);
+    assert.equal(frame.active, true);
+    assert.ok(frame.open > 0.5, 'a boca abriu com o tom');
+    assert.ok(frame.mouth.bottom > 15, 'a geometria da boca acompanhou');
+    lipsync.reset();
+    frame = lipsync.push(new Float32Array(2048), 1000);
+    assert.equal(frame.open, 0);
+  });
+
+  it('o adaptador e o componente estão no dist/ (o `<AnchorMic>` do `./web`)', () => {
+    const web = readFileSync(join(DIST_DIR, 'adapters', 'web', 'index.d.ts'), 'utf8');
+    for (const name of ['AnchorMic', 'useMicrophoneLipsync', 'openMicrophone', 'createAnalyserLipsync', 'startMicrophoneLipsync']) {
+      assert.ok(web.includes(name), `o .d.ts do ./web diz ${name}`);
+    }
+    const bundle = readFileSync(join(DIST_DIR, 'web.js'), 'utf8');
+    assert.ok(bundle.includes('AnchorMic'), 'o bundle do leitor web exporta o AnchorMic');
+    assert.ok(existsSync(join(DIST_DIR, 'core', 'live', 'lipsync.js')));
+    assert.ok(existsSync(join(DIST_DIR, 'adapters', 'web', 'mic-lipsync.js')));
   });
 });
 

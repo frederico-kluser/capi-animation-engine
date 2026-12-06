@@ -40,8 +40,8 @@ O script `scripts/capi-engine.sh` delega para o estúdio local (`~/Projects/capi
 ## 3. Flags de Voz, Tom, Personagem, Visual, Corpo e Câmara
 
 - **Personagem (`--character`)**:
-  - As 9 **bases** (o desenho; é o que vai no `movement.json`): `anchor` (o âncora, omissão), `capybara` (a Capi), `donkey` (o burro), `dog`, `cat`, `parrot` (rosto de ave), `monkey`, `lion` (juba; recusa o boné) e `einstein` (o retrato, cabelo `wild` branco).
-  - As **personas do elenco** (`characters/` do estúdio: a base + a voz, os estilos e o visual): `indice`, `capi`, `burro`, `cachorro`, `gato`, `papagaio`, `macaco`, `leao`, `albert-einstein` — aceites pelo `talk` (`$S video "…" --character leao`); o `movement`/`view` só aceitam a base (para uma persona no site: gerar com `$S video` e reexportar com `$S movement --from out/talk/<execução>`).
+  - As 15 **bases** (o desenho; é o que vai no `movement.json`): `anchor` (o âncora, omissão), `capybara` (a Capi), `donkey` (o burro), `dog`, `cat`, `parrot` (rosto de ave), `monkey`, `lion` (juba; recusa o boné) e os sete **retratos** — `einstein` (cabelo `wild` branco), `torvalds`, `lovelace`, `turing`, `unclebob`, `knuth` e **`hopper`** (a Grace Hopper, com a farda azul da Marinha, o boné `navyCap` e a meia-armação `browline`).
+  - As **personas do elenco** (`characters/` do estúdio: a base + a voz, os estilos e o visual): `indice`, `capi`, `burro`, `cachorro`, `gato`, `papagaio`, `macaco`, `leao`, `albert-einstein`, `linus-torvalds`, `ada-lovelace`, `alan-turing`, `uncle-bob`, `donald-knuth` e `grace-hopper` — aceites pelo `talk` (`$S video "…" --character grace-hopper`); o `movement`/`view` só aceitam a base (para uma persona no site: gerar com `$S video` e reexportar com `$S movement --from out/talk/<execução>`).
   - Ver lista: `$S characters`.
 - **Voz e Modelo TTS (`--voice`, `--tts-model`, `--emotion`, `--vary-voice`)**:
   Vozes pt-BR nativas (`openrouter/mai-voice-2.1`: `caio`, `grant`, `pedro`, `rafael`, `harper`, `luana`, etc.). Ver lista: `$S voices` e `$S models`.
@@ -56,9 +56,9 @@ O script `scripts/capi-engine.sh` delega para o estúdio local (`~/Projects/capi
   - `--director llm`: os prompts do modelo, como antes (numa review é a omissão).
 - **Visual / Roupa (`--outfit`, `--top`, `--top-color`, `--glasses`, `--headphones`, `--hat`, `--hair`)**:
   - Presets prontos: `--outfit mundodev`, `casual`, `streamer`, `sporty`, `tech`, `scientist` (bata de laboratório), `biker` (casaco de cabedal), `none`.
-  - Roupas (`--top`, 17): `suit`, `hoodie`, `tshirt`, `polo`, `sweater`, `shirt`, `blazer`, `bomber`, `turtleneck`, `jersey`, `vest`, `cardigan`, `denimJacket`, `leatherJacket`, `flannel`, `labCoat`, `trackJacket`; cores (`--top-color`, 15): `navy`, `black`, `grey`, `white`, `lilac`, `burgundy`, `coral`, `mustard`, `teal`, `orange`, `red`, `pink`, `camel`, `sky`, `denim`.
+  - Roupas (`--top`, 18): `suit`, `hoodie`, `tshirt`, `polo`, `sweater`, `shirt`, `blazer`, `bomber`, `turtleneck`, `jersey`, `vest`, `cardigan`, `denimJacket`, `leatherJacket`, `flannel`, `labCoat`, `trackJacket`, `victorianDress`; cores (`--top-color`, 16): `navy`, `black`, `grey`, `white`, `lilac`, `burgundy`, `coral`, `mustard`, `teal`, `orange`, `red`, `pink`, `camel`, `sky`, `denim`, `mauve`.
   - Peça a peça: `--top hoodie --top-color lilac --glasses round --headphones headset --hat capBackwards`. Ver tudo: `$S outfits`.
-  - Cabelo (`--hair`, 8: `none`, `tuft`, `spiky`, `curly`, `sidePart`, `bun`, `mundodev-flame`, `wild`) e cor (`--hair-color`, 7: `dark`, `brown`, `blond`, `ginger`, `silver`, `mundodev-orange`, `white`) — só nos humanoides (`anchor`, `einstein`); num animal ignora-se com aviso, e o leão recusa o boné (a juba).
+  - Cabelo (`--hair`, 14: `none`, `tuft`, `spiky`, `curly`, `sidePart`, `bun`, `mundodev-flame`, `wild`, `sweptBack`, `victorianBraids`, `neatPart`, `sideSwept`, `baldCrown`, `shortWaves`) e cor (`--hair-color`, 10: `dark`, `brown`, `blond`, `ginger`, `silver`, `mundodev-orange`, `white`, `ash`, `deepBrown`, `ivory`) — só nos humanoides (o âncora e os sete retratos); num animal ignora-se com aviso, e o leão recusa o boné (a juba).
 - **Fundo e Cenário (`--bg`, `--bg-color`, `--scenario`)**:
   - `--bg transparent` (omissão para web: fundo transparente), `--bg studio`, `--bg-color "#0f172a"`, `--bg ./fundo.png`.
   - `--scenario <id>` (cenários vetoriais ou animados da biblioteca). Ver lista: `$S scenarios`.

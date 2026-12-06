@@ -74,3 +74,4 @@ export interface TimedWordRef {
 export declare function retimeChapters(chapters: readonly YouTubePackagingChapter[], source: readonly TimedWordRef[], target: readonly TimedWordRef[], map: DubWordMap): YouTubePackagingChapter[];
 export declare const DUB_LANGUAGES: readonly ContentLanguageId[];
 export declare const canDub: (language: ContentLanguageId) => boolean;
+export declare const canAudioTrack: (language: ContentLanguageId) => boolean;

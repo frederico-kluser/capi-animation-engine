@@ -10,6 +10,8 @@ export { usePlayerClock } from './clock.js';
 export type { PlayerClock, PlayerClockOptions } from './clock.js';
 export { useLiveClock } from './useLiveClock.js';
 export type { LiveClock, LiveClockOptions } from './useLiveClock.js';
+export { AnchorMic, AnalyserLipsync, MIC_FFT_SIZE, MIC_LIPSYNC_FPS, createAnalyserLipsync, openMicrophone, startMicrophoneLipsync, useMicrophoneLipsync } from './mic-lipsync.js';
+export type { AnalyserLike, AnchorMicAnchorProps, AnchorMicProps, Microphone, MicrophoneLipsync, MicrophoneOptions, UseMicrophoneLipsync, UseMicrophoneLipsyncOptions } from './mic-lipsync.js';
 export { PLAYER_CSS } from './styles.js';
 export { EMBED_PLAYER_DEFAULTS, ENCRYPTED_MOVEMENT_ALG, ENCRYPTED_MOVEMENT_FORMAT, ENCRYPTED_MOVEMENT_VERSION, decryptMovementData, embedAudioInMovement, embedBaseOf, embedClockText, embedFrameAt, embedFrameCount, embedFrameMs, embedUrl, encryptMovementData, extractEmbeddedAudio, isEncryptedMovement, readEmbedData, resolveEmbedAudioSrc, stageFit, unwrapMovementData, } from '../../core/embed/data.js';
 export type { DecryptMovementResult, EmbedDataCheck, EmbeddedAudioInfo, EncryptMovementOptions, EncryptedMovementEnvelope } from '../../core/embed/data.js';
