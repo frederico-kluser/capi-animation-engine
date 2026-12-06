@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-06
+
 Sincronizado com o código do **capi-animation-studio** (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.
 **Inclui também o catálogo da v1.2.0** (a Grace Hopper e as peças da Marinha, os cinco retratos novos, as mãos de
 cinco dedos, as poses de mesa «aula e conversa», as notícias, o curso automático e as miniaturas de aula), porque a
