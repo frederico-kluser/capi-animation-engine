@@ -342,7 +342,7 @@ Contribuições seguem o fluxo GitHub Flow com Commits Convencionais e validaç�
 
 ## Versão e estado
 
-- **Versão atual**: `v1.2.0` ([Releases](https://github.com/frederico-kluser/capi-animation-engine/releases) · [npm](https://www.npmjs.com/package/capi-animation-engine))
+- **Versão atual**: `v1.3.0` ([Releases](https://github.com/frederico-kluser/capi-animation-engine/releases) · [npm](https://www.npmjs.com/package/capi-animation-engine))
 - **Estado**: `stable`
 - **Política de versões suportadas e reporte de vulnerabilidades**: consulte [`SECURITY.md`](SECURITY.md) e [`CHANGELOG.md`](CHANGELOG.md).
 
