@@ -266,6 +266,10 @@ No estúdio, cada base dá **personas** do elenco (nome, estilos, voz): Índice,
 - **29 expressões** (16 de 2026-11-03: `proud`, `delighted`, `relieved`, `amazed`, `smug`, `mischievous`, `determined`, `focused`, `confused`, `nervous`, `embarrassed`, `sympathetic`, `annoyed`, `disgusted`, `bored`, `sleepy`) e 24 bocas (12 expressivas + 12 visemas).
 - **A câmara com os dois** (podcast): o plano a dois na interrupção, no riso partilhado e na pergunta que passa a vez; quem ouve olha para quem fala.
 - **Review**: a TV fora da frente dos personagens e o foco na imagem (`placeReviewFocus`, `reviewFocusCrop`).
+- **Aula localizada** (2026-12-07): os rótulos fixos do tutorial em cada língua (`TutorialLabels`,
+  `TUTORIAL_LABELS_PT_BR`, `TUTORIAL_LABELS`, `tutorialLabels` — pt-BR/en/es/zh; sem eles, o desenho é o de sempre) e o
+  caminho para os levar ao frame (`ReviewSpec.labels`, `ReviewFrameViewProps.labels`, `VisitCallLayer.label`); a arte
+  aceita `label` e `limitPrefix` (`TutorialCardArt`) e o `label` da faixa de estudo e da etiqueta da chamada.
 - **Legendas para o YouTube**: `captionsToYouTubeSrt` / `youtubeSrt` (`.srt` no formato que o YouTube lê).
 
 ```tsx

@@ -26,4 +26,5 @@ export declare function TutorialCardArt(props: {
     unit: (fraction: number) => string;
     scale?: number;
     label?: string;
+    limitPrefix?: string;
 }): ReactElement;

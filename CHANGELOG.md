@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+
+- **Aula em cada língua** (2026-12-07): os rótulos fixos do tutorial — «CONCEITO», «ANALOGIA», «PENSE»,
+  «EXERCÍCIOS», «CHAMADA», «Onde não serve: » — passam a poder ir na língua da versão localizada, sem mudar o desenho
+  de quem não os pede:
+  - **contratos** (`.`): `TutorialLabels`, `TUTORIAL_LABELS_PT_BR` (`contracts/tutorial.ts`) e `ReviewSpec.labels`;
+  - **core** (`.`): `TUTORIAL_LABELS` e `tutorialLabels(language)` (`core/tutorial/labels.ts`) com pt-BR, en, es e zh
+    (uma língua sem tradução cai no inglês; sem língua, nos de sempre em pt-BR);
+  - **remotion** (`./remotion`): `ReviewFrameViewProps.labels`, `VisitCallLayerProps.label` e a arte com `label` /
+    `limitPrefix` (`TutorialCardArt`, `TutorialStudyLinkArt`, `VisitCallChromeArt`) — os cartões, a faixa de estudo e a
+    etiqueta da chamada na língua.
+
 ## [1.3.0] - 2026-12-06
 
 Sincronizado com o código do **capi-animation-studio** (`packages/anchor`) pelo `scripts/build-capi-engine.mjs`.
