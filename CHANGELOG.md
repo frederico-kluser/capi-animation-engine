@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-07
+
 ### Features
 
 - **Aula em cada língua** (2026-12-07): os rótulos fixos do tutorial — «CONCEITO», «ANALOGIA», «PENSE»,
