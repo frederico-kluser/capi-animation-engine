@@ -6,7 +6,7 @@ import type { Point, PoseInput } from './pose.js';
 import type { VideoProfileId } from './profile.js';
 import type { SetInput } from './set.js';
 import type { TimelineSpec } from './timeline.js';
-import type { CompiledTutorial, TutorialFrame, TutorialOverlay } from './tutorial.js';
+import type { CompiledTutorial, TutorialFrame, TutorialLabels, TutorialOverlay } from './tutorial.js';
 export declare const REVIEW_MODES: readonly ['talk', 'podcast'];
 export type ReviewMode = (typeof REVIEW_MODES)[number];
 export declare const REVIEW_ASPECTS: readonly ['16:9', '9:16', '1:1'];
@@ -470,6 +470,7 @@ export interface ReviewSpec {
         engine?: string;
     };
     tutorial?: TutorialOverlay;
+    labels?: TutorialLabels;
 }
 export type ReviewCommentary = {
     kind: 'talk';

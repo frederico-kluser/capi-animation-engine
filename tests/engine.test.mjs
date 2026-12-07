@@ -398,7 +398,7 @@ describe('capi-animation-engine · Motor Determinístico, Presets e Timeline', (
 });
 
 describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', () => {
-  it('dist/ contém exatamente 451 ficheiros .js ofuscados, 450 .d.ts e zero .map/.ts/.tsx', () => {
+  it('dist/ contém exatamente 452 ficheiros .js ofuscados, 451 .d.ts e zero .map/.ts/.tsx', () => {
     const files = walkFiles(DIST_DIR);
     const jsFiles = files.filter((f) => f.endsWith('.js'));
     const dtsFiles = files.filter((f) => f.endsWith('.d.ts'));
@@ -409,8 +409,9 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
 
     // 2026-12-02: + art/portraits/hopper (eram 447 e 446)
     // 2026-12-06: + core/live/lipsync, adapters/web/mic-lipsync e core/dub/timing (o lipsync ao vivo e as faixas)
-    assert.equal(jsFiles.length, 451, 'esperados 451 ficheiros .js em dist/');
-    assert.equal(dtsFiles.length, 450, 'esperados 450 ficheiros .d.ts em dist/');
+    // 2026-12-07: +1 módulo (`core/tutorial/labels` — os rótulos fixos da aula em cada língua)
+    assert.equal(jsFiles.length, 452, 'esperados 452 ficheiros .js em dist/');
+    assert.equal(dtsFiles.length, 451, 'esperados 451 ficheiros .d.ts em dist/');
     assert.equal(mapFiles.length, 0, 'zero ficheiros .map permitidos em dist/');
     assert.equal(rawTsFiles.length, 0, 'zero ficheiros .ts/.tsx crus permitidos em dist/');
 

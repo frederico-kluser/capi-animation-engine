@@ -17,5 +17,6 @@ export interface VisitCallLayerProps {
         x: number;
         y: number;
     };
+    label?: string;
 }
 export declare function VisitCallLayer(props: VisitCallLayerProps): ReactElement;

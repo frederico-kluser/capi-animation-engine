@@ -278,6 +278,15 @@ export interface TutorialCard {
 }
 export declare const TUTORIAL_SCREEN_STYLES: readonly ['monitor', 'window'];
 export type TutorialScreenStyle = (typeof TUTORIAL_SCREEN_STYLES)[number];
+export interface TutorialLabels {
+    concept: string;
+    analogy: string;
+    think: string;
+    exercises: string;
+    call: string;
+    limit: string;
+}
+export declare const TUTORIAL_LABELS_PT_BR: TutorialLabels;
 export interface TutorialOverlay {
     version: 1;
     course: string;

@@ -7,6 +7,7 @@ import type { CompiledReview, CompiledReviewSeat, ReviewAspect, ReviewCommentary
 import { type ResolvedAnchorState } from '../../contracts/state.js';
 import type { CompiledTimeline } from '../../contracts/timeline.js';
 import { type ReviewScreenFill } from '../../art/review-stage.js';
+import type { TutorialLabels } from '../../contracts/tutorial.js';
 import { tutorialCardRect } from '../../core/tutorial/card.js';
 import { reviewVideoPlan, type ReviewVideoPiece } from '../../core/review/video-plan.js';
 import { type AnchorProps } from '../../render/Anchor.js';
@@ -44,6 +45,7 @@ export interface ReviewFrameViewProps {
         width: number;
         height: number;
     };
+    labels?: TutorialLabels;
     idPrefix?: string;
     assetUrl?: (src: string) => string;
     tv?: ReactNode;
