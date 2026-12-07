@@ -173,3 +173,8 @@ export { ScenarioBackdropView, scenarioBlurFilter, scenarioMediaStyle } from './
 export type { ScenarioBackdropViewProps, ScenarioMediaRender } from './render/ScenarioBackdrop.js';
 export { EMBED_DATA_VERSION, EMBED_FORMAT, EMBED_KINDS, EMBED_PLAYER_DEFAULTS, ENCRYPTED_MOVEMENT_ALG, ENCRYPTED_MOVEMENT_FORMAT, ENCRYPTED_MOVEMENT_VERSION, decryptMovementData, embedAudioInMovement, embedBaseOf, embedClockText, embedFrameAt, embedFrameCount, embedFrameMs, embedUrl, encryptMovementData, extractEmbeddedAudio, isEncryptedMovement, readEmbedData, resolveEmbedAudioSrc, stageFit, unwrapMovementData, } from './adapters/web/index.js';
 export type { DecryptMovementResult, EmbedBackground, EmbedCaptions, EmbedData, EmbedDataCheck, EmbeddedAudioInfo, EmbedFrame, EmbedKind, EmbedMedia, EmbedPodcastData, EmbedReviewData, EmbedTalkData, EmbedTalkInput, EncryptMovementOptions, EncryptedMovementEnvelope, } from './adapters/web/index.js';
+export { Body3D } from './render/Body3D.js';
+export type { Body3DProps } from './render/Body3D.js';
+export * from './core/body3d/index.js';
+export { BODY3D_ROOT_MODES, BODY3D_STAGES, BODY_FILE_FORMATS, FINGERS as BODY3D_FINGERS, HUMAN_BONES, LIMB_SIDES } from './contracts/body3d.js';
+export type { Body3DCamera, Body3DRootMode, Body3DSolveOptions, Body3DStage, BodyArm3D, BodyFileFormat, BodyFileImport, BodyLeg3D, BodyMotion, BodyMotionChannels, BodyMotionReport, BodyPose3D, FingerName as Body3DFingerName, Frame3 as Body3DFrame, HumanBoneName, HumanoidMap, LimbSide, Quat as Body3DQuat, SourceClip, SourceJoint, Vec3 as Body3DVec3, } from './contracts/body3d.js';

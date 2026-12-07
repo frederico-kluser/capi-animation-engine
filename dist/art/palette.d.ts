@@ -537,6 +537,10 @@ export declare const PALETTE: {
     readonly wearHopperTag: '#7E8696';
     readonly wearHopperTagEdge: '#4D5464';
     readonly wearHopperTagText: '#EFF2F8';
+    readonly body3dShoe: '#2B2631';
+    readonly body3dShoeShade: '#17131B';
+    readonly body3dShoeLight: '#5C5468';
+    readonly body3dShoeEdge: '#0D0B10';
 };
 export type PaletteKey = keyof typeof PALETTE;
 export type Palette = {

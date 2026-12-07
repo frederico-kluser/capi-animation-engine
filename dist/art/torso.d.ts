@@ -37,6 +37,7 @@ export interface SuitTone {
     necktab?: boolean | undefined;
     navyInsignia?: boolean | undefined;
 }
+export declare const SUIT_TONE: SuitTone;
 export interface TorsoProps {
     turn: number;
     accompany?: number | undefined;
@@ -46,10 +47,22 @@ export interface TorsoProps {
 export declare function TorsoInk({ tone }?: {
     tone?: SuitTone | undefined;
 }): ReactElement;
+export interface SuitFrontMap {
+    top: (dx: number, y: number) => Point;
+    bottom: (dx: number, y: number) => Point;
+}
+export declare function suitFront2D(turn: number, accompany?: number): SuitFrontMap;
+export declare function SuitShirt({ m }: {
+    m: SuitFrontMap;
+}): ReactElement;
 export declare function TorsoBack({ turn, accompany, ids, shade, tone }: TorsoProps & {
     shade: TorsoShade;
 }): ReactElement;
 export declare function TorsoFront({ turn, accompany, tone }: Pick<TorsoProps, 'turn' | 'tone' | 'accompany'>): ReactElement;
+export declare function SuitFrontArt({ m: c, tone }: {
+    m: SuitFrontMap;
+    tone?: SuitTone | undefined;
+}): ReactElement;
 export declare function NeckArt({ pose, palette }: {
     pose: SolvedPose;
     palette?: Palette | undefined;

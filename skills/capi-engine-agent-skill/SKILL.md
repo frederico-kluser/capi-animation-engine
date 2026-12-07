@@ -226,6 +226,19 @@ Guia completo de todas as flags e prompts: [`references/cli-options.md`](referen
 
 ## 4. O que há de novo no motor
 
+### v1.5.0 — 2026-12-07: o corpo 3D a partir de um ficheiro de animação
+
+- **`<Body3D>`** (na raiz): o personagem INTEIRO em 3D, das orelhas aos sapatos, no estilo do 2D, a fazer um
+  ficheiro de animação de corpo — `loadBodyMotions(bytes, nome)` lê **BVH**, **FBX** 7.x (binário ou texto),
+  **glTF/GLB** e **VRMA** (o formato pelos bytes, os ossos pelo nome: Mixamo, Unreal, Unity, VRM, Blender) e o
+  retarget passa só as rotações. `stage: 'standing'` (o chão, os pés presos) ou `'seated'` (à mesa: os antebraços
+  pousam no tampo, nada atravessa a mesa); `camera: { yaw, pitch, zoom }` roda à volta do personagem (de lado, a cabeça
+  com as arestas redondas: `headRound`); `character` do elenco. As sombras calculam-se da pose e da luz; uma roupa
+  por agora (o fato).
+- Puro e determinístico: `solveBodyPose(motion, ms, { stage })` → `projectBody(pose, makeBody3DView(câmara, luz))`;
+  exemplos sem ficheiro em `sampleBvh(id)` (acenar, apresentar, apontar, pensar, palmas, andar).
+- O `<Anchor>` 2D não muda.
+
 ### v1.3.0 — 2026-12-06: o lipsync ao vivo e o canal em inglês
 
 - **Lipsync ao vivo (o microfone → a boca)** — o módulo pronto e testado: `VoiceLipsync` e `mouthFromVoiceMouth`

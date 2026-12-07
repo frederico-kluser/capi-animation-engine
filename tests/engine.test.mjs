@@ -41,6 +41,20 @@ import { GLASSES_IDS, HAIR_COLOR_IDS, HAIR_IDS, HAT_IDS, TOP_IDS, TOP_COLOR_IDS,
 import { FOOD_PROP_IDS } from '../dist/contracts/pose.js';
 import { DIRECTOR_IDS } from '../dist/core/decide/director/ids.js';
 import { THUMB_FONT } from '../dist/core/thumbs/type.js';
+import {
+  BODY3D_CAMERAS,
+  BODY3D_SAMPLE_IDS,
+  BODY3D_TABLE,
+  HEAD_ROUND,
+  headRound,
+  loadBodyMotions,
+  makeBody3DView,
+  projectBody,
+  restBodyPose,
+  sampleBvh,
+  solveBodyPose,
+} from '../dist/core/body3d/index.js';
+import { LIGHT } from '../dist/art/light.js';
 
 const ROOT_DIR = fileURLToPath(new URL('..', import.meta.url));
 const DIST_DIR = join(ROOT_DIR, 'dist');
@@ -410,8 +424,10 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
     // 2026-12-02: + art/portraits/hopper (eram 447 e 446)
     // 2026-12-06: + core/live/lipsync, adapters/web/mic-lipsync e core/dub/timing (o lipsync ao vivo e as faixas)
     // 2026-12-07: +1 módulo (`core/tutorial/labels` — os rótulos fixos da aula em cada língua)
-    assert.equal(jsFiles.length, 452, 'esperados 452 ficheiros .js em dist/');
-    assert.equal(dtsFiles.length, 451, 'esperados 451 ficheiros .d.ts em dist/');
+    // 2026-12-07: +25 módulos do corpo 3D (`contracts/body3d`, 20 em `core/body3d`, `art/body3d/body` e `shapes`,
+    //             `render/Body3D` e `core/head/rounded-box` — a cabeça de lado com as arestas redondas)
+    assert.equal(jsFiles.length, 477, 'esperados 477 ficheiros .js em dist/');
+    assert.equal(dtsFiles.length, 476, 'esperados 476 ficheiros .d.ts em dist/');
     assert.equal(mapFiles.length, 0, 'zero ficheiros .map permitidos em dist/');
     assert.equal(rawTsFiles.length, 0, 'zero ficheiros .ts/.tsx crus permitidos em dist/');
 
@@ -462,6 +478,49 @@ describe('capi-animation-engine · Lipsync ao vivo (o microfone → a boca)', ()
     assert.ok(bundle.includes('AnchorMic'), 'o bundle do leitor web exporta o AnchorMic');
     assert.ok(existsSync(join(DIST_DIR, 'core', 'live', 'lipsync.js')));
     assert.ok(existsSync(join(DIST_DIR, 'adapters', 'web', 'mic-lipsync.js')));
+  });
+});
+
+describe('capi-animation-engine · O corpo 3D (um ficheiro de animação → o corpo inteiro)', () => {
+  it('lê um BVH de exemplo com o dist/ ofuscado e resolve a pose de pé e sentada, determinística', () => {
+    assert.deepEqual([...BODY3D_SAMPLE_IDS], ['acenar', 'apresentar', 'apontar', 'pensar', 'palmas', 'andar']);
+    const { format, motions, warnings } = loadBodyMotions(new TextEncoder().encode(sampleBvh('acenar')), 'acenar.bvh');
+    assert.equal(format, 'bvh');
+    assert.equal(motions.length, 1);
+    assert.deepEqual(warnings, []);
+    const motion = motions[0];
+    assert.equal(motion.version, 1);
+    assert.ok(motion.durationMs > 0 && motion.frames > 1, 'o clip tem tempo e frames');
+    for (const stage of ['standing', 'seated']) {
+      const pose = solveBodyPose(motion, 1200, { stage });
+      assert.deepEqual(pose, solveBodyPose(motion, 1200, { stage }), `${stage}: o mesmo instante dá a mesma pose`);
+      const seen = projectBody(pose, makeBody3DView(BODY3D_CAMERAS[stage], LIGHT));
+      assert.ok(seen.torso.silhouette.startsWith('M'), `${stage}: o casaco vê-se`);
+      for (const side of ['left', 'right']) assert.ok(Number.isFinite(seen.arms[side].upper.a.x), `${stage}: o braço ${side} projeta-se`);
+    }
+  });
+
+  it('sentado, os braços em repouso pousam no tampo: nenhuma junta o atravessa', () => {
+    const rest = restBodyPose('seated');
+    for (const side of ['left', 'right']) {
+      assert.ok(rest.arms[side].wrist.y <= BODY3D_TABLE.top, `o punho ${side} no tampo ou acima dele`);
+      assert.ok(rest.arms[side].elbow.y <= BODY3D_TABLE.top, `o cotovelo ${side} no tampo ou acima dele`);
+    }
+  });
+
+  it('de lado, a cabeça tem as arestas redondas; de frente (e em todos os ângulos do 2D), a caixa de sempre', () => {
+    assert.equal(headRound(0, 0), 0);
+    assert.equal(headRound(40, 25), 0);
+    assert.ok(Math.abs(headRound(90, 0) - HEAD_ROUND.max) < 1e-6, 'de perfil, o raio máximo');
+    const rest = restBodyPose('standing');
+    const side = projectBody(rest, makeBody3DView({ ...BODY3D_CAMERAS.standing, yaw: 90 }, LIGHT));
+    const front = projectBody(rest, makeBody3DView(BODY3D_CAMERAS.standing, LIGHT));
+    assert.ok(side.head.round > HEAD_ROUND.max * 0.9, 'de lado, redonda');
+    assert.equal(front.head.round, 0);
+  });
+
+  it('um ficheiro que não é de animação recusa-se com o porquê', () => {
+    assert.throws(() => loadBodyMotions(new TextEncoder().encode('olá'), 'nada.txt'), /BVH, FBX, glTF\/GLB e VRMA/);
   });
 });
 
