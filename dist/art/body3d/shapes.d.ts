@@ -1,0 +1,22 @@
+import type { Vec3 } from '../../contracts/body3d.js';
+import type { Point } from '../../contracts/pose.js';
+import type { Body3DView } from '../../core/body3d/camera.js';
+export declare const flat: (p: Vec3) => Point;
+export declare const proj: (view: Body3DView, p: Vec3) => Point;
+export declare const depth: (view: Body3DView, p: Vec3) => number;
+export declare const capsule3: (view: Body3DView, a: Vec3, ra: number, b: Vec3, rb: number) => string;
+export declare function hemCapsulePath(a: Point, ra: number, b: Point, rb: number, bulge?: number): string;
+export declare function hullPath(points: readonly Point[]): string;
+export declare function ellipsePoints(c: Point, rx: number, ry: number, angle?: number, count?: number): Point[];
+export declare function ellipsePath(c: Point, rx: number, ry: number, angleDeg?: number): string;
+export declare function onPlaneAlongLight(view: Body3DView, p: Vec3, planeY: number): Vec3;
+export declare function sphereShadowPoints(view: Body3DView, c: Vec3, r: number, planeY: number, count?: number): Point[];
+export declare function capsuleShadowPath(view: Body3DView, a: Vec3, ra: number, b: Vec3, rb: number, planeY: number): string;
+export declare const pointsShadow: (view: Body3DView, points: readonly Vec3[], planeY: number) => Point[];
+export declare const polygon3: (view: Body3DView, points: readonly Vec3[]) => string;
+export declare const mix: (a: number, b: number, t: number) => number;
+export declare function smoothstep(lo: number, hi: number, v: number): number;
+export declare function ballsHullPath(balls: ReadonlyArray<{
+    c: Point;
+    r: number;
+}>): string;

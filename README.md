@@ -255,7 +255,33 @@ refusedSlots('capybara');     // { hair: 'o cabelo só serve a personagens human
 
 No estúdio, cada base dá **personas** do elenco (nome, estilos, voz): Índice, Capi, Burro, Cachorro, Gato, Papagaio, Macaco, Leão, e os retratos Einstein, Torvalds, Lovelace, Turing, Uncle Bob, Knuth e Grace Hopper; ao gerar, o `movement.json` sai sempre com a base delas.
 
-### 7. O que o motor desenha (o catálogo da v1.2.0, 2026-12-02)
+### 7. O corpo 3D: o personagem inteiro a fazer um ficheiro de animação (`<Body3D>`)
+
+A cabeça já era 3D; o **corpo 3D** é o personagem INTEIRO em 3D, das orelhas aos sapatos (o fato, as mangas, as luvas,
+as calças e os sapatos), no estilo do 2D e com saída vetorial. **Não se anima à mão**: lê-se um ficheiro de animação de
+corpo (**BVH**, **FBX** 7.x binário ou texto, **glTF/GLB**, **VRMA** — o Mixamo, uma captura de movimento) e o
+personagem faz o movimento, **de pé** (com o chão e a sombra) ou **sentado à mesa** (os antebraços pousam no tampo
+quando o clip os baixa; nada atravessa a mesa). O retarget passa só as rotações: as proporções são sempre as nossas.
+
+```tsx
+import { Body3D, loadBodyMotions } from 'capi-animation-engine';
+
+const bytes = new Uint8Array(await file.arrayBuffer());        // um .bvh, .fbx, .glb/.gltf ou .vrma
+const { motions, warnings } = loadBodyMotions(bytes, file.name); // o formato sai dos bytes
+
+<Body3D motion={motions[0]} timeMs={1200} stage="seated" character="capybara" camera={{ yaw: 20 }} />
+```
+
+- **A pose de um instante** é função pura do tempo: `solveBodyPose(motion, ms, { stage })` dá o esqueleto e
+  `projectBody(pose, view)` o que se vê (a vista: `makeBody3DView(câmara, luz)`) — o mesmo `timeMs` dá sempre o mesmo
+  desenho (Remotion, SSR).
+- **A câmara** roda à volta do personagem (`yaw` até ±180: de lado, de costas) e inclina (`pitch`); a luz fica presa
+  ao ecrã, como no 2D. De lado, a cabeça ganha **arestas redondas** (`headRound`): de perfil nunca é um quadrado. **As sombras** calculam-se da pose e da luz: no chão, debaixo das solas, no tampo, no casaco e
+  nas calças.
+- **Uma roupa por agora**: o fato, na cor do visual. **O elenco** veste-o com a sua cabeça e as suas mãos.
+- **Exemplos sem ficheiro**: `sampleBvh('acenar' | 'apresentar' | 'apontar' | 'pensar' | 'palmas' | 'andar')`.
+
+### 8. O que o motor desenha (o catálogo da v1.2.0, 2026-12-02)
 
 - **163 poses** (83 com ciclo próprio), 31 formas de luva e 13 objetos na mão, nos quinze personagens (v1.2.0: mais 30 poses — `pointDown`, `checkWatch`, `drumRoll`, `tada`, `groove`, `wipeBrow`… — e as mãos `spread`, `beckon`, `beak`, `rub`, `snap`). **11 poses novas**: `explainOneHand`, `explainWide`, `presentBoth`, `steeple` (mãos em tenda), `sizeWide`, `pointToSelf`, `brushOff`, `fingerWag`, `tapTemple`, `pointAside`, `raiseLevel` — `brushOff`, `fingerWag` e `tapTemple` com ciclo.
 - **A Grace Hopper** (2026-12-02) — o retrato `hopper` e as peças da farda: o cabelo curto ondulado `shortWaves`, o boné 3D `navyCap` (a coroa alta, a pala voltada para cima em U, o cordão e as folhas douradas, o escudo e a águia) e a meia-armação `browline`; a farda de serviço azul da Marinha vem no `look` dela (gravata preta, botão dourado, fitas e placa). A haste dos óculos passa a seguir a altura dos olhos do rosto (`eyeLift`), o que acerta o ângulo em todos os rostos cujos olhos não estão à altura do âncora.
@@ -279,11 +305,11 @@ import { Anchor } from 'capi-animation-engine';
 <Anchor character="lion" pose="fingerWag" expression="mischievous" />
 ```
 
-### 8. Quem escolhe os gestos, a cara e a câmara: o diretor Jev (no estúdio)
+### 9. Quem escolhe os gestos, a cara e a câmara: o diretor Jev (no estúdio)
 
 Desde 2026-11-03, quando o estúdio gera uma fala ou um podcast (`$S movement`, `$S video`), quem escolhe **frase a frase** a pose, a expressão, a reação de quem ouve e a intenção de câmara é o **diretor Jev** (`typesafe/jev-1.13`, decisões tipadas pelo OpenRouter): ≈ 0,4 s por frase em vez de 30–40 s, com 95,8 % de acerto no modo fala e 90,2 % no podcast contra rótulos escritos à mão. O modelo de linguagem continua a escrever as falas e a estrutura; `--director llm` volta aos prompts numa geração. O `movement.json` leva o resultado — o motor desenha-o igual, venha de quem vier.
 
-### 9. Assets: a letra das miniaturas (`capi-animation-engine/assets/*`)
+### 10. Assets: a letra das miniaturas (`capi-animation-engine/assets/*`)
 
 O desenho de miniaturas do estúdio (`ThumbView`, módulo interno em `capi-animation-engine/render/ThumbView`) usa a **Anton** com o nome CSS `'CapiThumb'` (pilha de reserva: Anton, Impact, Arial Black…). O pacote traz o ficheiro e a licença em `assets/fonts/`:
 
@@ -313,7 +339,7 @@ A documentação principal e referência de integração encontram-se neste repo
 
 | Entrypoint | Importação | Responsabilidade |
 | :--- | :--- | :--- |
-| `.` | `capi-animation-engine` | Motor core (`resolveAnchor`, `compileTimeline`, `sampleTimeline`), componente `<Anchor>`, catálogos (`CHARACTERS`, `CHARACTER_IDS`, `POSES`, `EXPRESSIONS`, `FACTORY_SCENARIOS`), a regra das peças recusadas (`outfitFor`, `refusedSlots`, `wearsSlot`), legendas, review, utilitários de embed e o **lipsync ao vivo puro** (`VoiceLipsync`, `mouthFromVoiceMouth`). Requer `remotion`. |
+| `.` | `capi-animation-engine` | Motor core (`resolveAnchor`, `compileTimeline`, `sampleTimeline`), componente `<Anchor>`, catálogos (`CHARACTERS`, `CHARACTER_IDS`, `POSES`, `EXPRESSIONS`, `FACTORY_SCENARIOS`), a regra das peças recusadas (`outfitFor`, `refusedSlots`, `wearsSlot`), legendas, review, utilitários de embed o **lipsync ao vivo puro** (`VoiceLipsync`, `mouthFromVoiceMouth`) e o **corpo 3D** (`<Body3D>`, `loadBodyMotions`, `solveBodyPose`, `projectBody`). Requer `remotion`. |
 | `./web` | `capi-animation-engine/web` | Players web React (`<AnchorLivePlayer>`, `<AnchorPlayer>`, `<AnchorTalkPlayer>`, `<AnchorPodcastPlayer>`, `<AnchorReviewPlayer>`), relógio de áudio a 60 fps (`useLiveClock`), criptografia AEAD (`encryptMovementData`, `decryptMovementData`, `readEmbedData`) e o **lipsync com o microfone** (`<AnchorMic>`, `useMicrophoneLipsync`, `openMicrophone`, `createAnalyserLipsync`, `startMicrophoneLipsync`). Bundle único, sem Remotion. |
 | `./remotion` | `capi-animation-engine/remotion` | Adaptadores determinísticos para composições Remotion (`<AnchorRemotion>`, `<AnchorTalk>`, `<AnchorPodcast>`, `<AnchorReview>`, `useAnchorState`). |
 | `./export` | `capi-animation-engine/export` | Serialização direta para string SVG pura (`renderAnchorSvg`) sem DOM e sem Remotion. |

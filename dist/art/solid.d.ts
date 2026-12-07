@@ -14,6 +14,7 @@ export interface OutfitView {
     eyeOffset: Point;
     box: BoxDims;
     fit: BoxDims;
+    warp?: ((p: Point3) => Point3) | undefined;
 }
 export declare function makeOutfitView(head: {
     turn: number;
@@ -132,5 +133,6 @@ export interface OutfitItem {
     node: ReactNode;
     bounds?: readonly BoundCircle[];
     occluders?: readonly string[];
+    rim?: 'box' | 'flat';
 }
 export declare function sortItems(items: readonly OutfitItem[], layer: 'back' | 'front'): OutfitItem[];

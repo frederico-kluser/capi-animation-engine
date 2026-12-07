@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+
+- **O corpo 3D a partir de um ficheiro de animação** (2026-12-07): o personagem INTEIRO em 3D, das orelhas aos
+  sapatos (o tronco com o fato, os braços, as luvas, as calças e os sapatos), no estilo do 2D (o contorno a tinta, o
+  tom, a meia-sombra e a sombra pela luz, o fio de luz), a fazer um movimento lido de um **ficheiro de animação de
+  corpo**, de pé com o chão ou sentado à mesa. Tudo na raiz (`capi-animation-engine`):
+  - **`<Body3D>`** — o componente (`motion`, `timeMs`, `stage: 'standing' | 'seated'`, `camera`, `character`, o rosto e
+    o visual como no `<Anchor>`; `idPrefix` para SSR estável); sem `motion`, o corpo em repouso;
+  - **ler um ficheiro** — `loadBodyMotions(bytes, nome)`, `importBodyFile`, `detectBodyFileFormat`: **BVH**, **FBX**
+    7.0–7.7 (binário ou texto), **glTF/GLB** e **VRMA**, o formato pelos bytes; os ossos pelo nome (Mixamo, Unreal,
+    Unity, VRM, Blender, 3ds Max — `normalizeBoneName`, `mapHumanoid`); um ficheiro sem esqueleto humano recusa-se com
+    o porquê. Os leitores sozinhos: `parseBvh`, `parseFbx`, `parseGltf`;
+  - **o retarget** (`retargetClip`) passa só as rotações: as proporções são as do nosso corpo (`BODY3D_RIG`);
+  - **a pose de um instante** — `solveBodyPose(motion, ms, { stage, root, tableRest, footLock })` e `restBodyPose`: de
+    pé, os pés presos ao chão enquanto assentes e o deslocamento `inPlace` / `turnInPlace` / `free`; **sentado à mesa**,
+    a bacia presa à cadeira, os antebraços pousam no tampo quando o clip os baixa e nenhuma junta atravessa a mesa
+    (`BODY3D_TABLE`, `BODY3D_CHAIR`, `BODY3D_SEAT`);
+  - **a câmara e a projeção** — `makeBody3DView`, `BODY3D_CAMERAS` (ortográfica, roda à volta do personagem; a luz fica
+    presa ao ecrã) e `projectBody` (o que se vê);
+  - **o ombro sem junta à vista**: a manga nasce atrás do ombro do casaco e só passa à frente dele onde está mesmo à
+    frente (um z-buffer vértice a vértice, com a fronteira esbatida);
+  - **a cabeça de lado com as arestas redondas**: o raio sai da vista (`headRound`, `HEAD_ROUND`: 0 até 50° entre a cara
+    e a vista, como em todos os ângulos do 2D; 72 px de perfil), e de costas a nuca, com as orelhas, os tufos e a juba
+    de um bicho desenhados com a viragem de verdade;
+  - **as sombras** projetadas ao longo da luz, a partir da pose: no chão, de contacto debaixo das solas, no tampo, no
+    casaco (os braços, a cabeça) e nas calças (a bainha);
+  - **uma roupa**: o fato, na cor do visual (`topColor`); a mesma tecnologia serve as próximas;
+  - **exemplos** — `sampleBvh(id)` e `BODY3D_SAMPLES` (acenar, apresentar, apontar, pensar, palmas, andar: BVH gerados
+    por código) e os contratos (`BodyMotion`, `BodyPose3D`, `Body3DStage`, `Body3DRootMode`, `Body3DCamera`…).
+- O desenho 2D sai igual: o `<Anchor>` não muda (o fato 2D passou a desenhar-se pelo mesmo mapeamento que o 3D reusa).
+
 ## [1.4.0] - 2026-12-07
 
 ### Features
