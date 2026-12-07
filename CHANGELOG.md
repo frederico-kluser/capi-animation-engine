@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-07
+
 ### Features
 
 - **O corpo 3D a partir de um ficheiro de animação** (2026-12-07): o personagem INTEIRO em 3D, das orelhas aos
