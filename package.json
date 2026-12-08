@@ -1,6 +1,6 @@
 {
   "name": "capi-animation-engine",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Motor vetorial 60fps do Capi e do elenco (âncora, animais e retratos — inclui a Grace Hopper): renderiza animações SVG sincronizadas ao áudio a partir do movement.json encriptado (ChaCha20-ARX) com o áudio embutido, faz lipsync ao vivo com o microfone, anima o corpo inteiro em 3D a partir de ficheiros de animação (BVH, FBX, glTF/GLB, VRMA) e tem blindagem anti-engenharia-reversa.",
   "type": "module",
   "main": "./dist/index.js",

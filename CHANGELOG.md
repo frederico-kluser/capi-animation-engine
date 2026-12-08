@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-08
+
 ### Features
 
 - **Os personagens em 3D nas composições do estúdio** (2026-12-08): o corpo 3D deixou de ser só do `<Body3D>` e passou
