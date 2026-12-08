@@ -426,8 +426,9 @@ describe('capi-animation-engine · Blindagem Anti-Engenharia-Reversa (dist/)', (
     // 2026-12-07: +1 módulo (`core/tutorial/labels` — os rótulos fixos da aula em cada língua)
     // 2026-12-07: +25 módulos do corpo 3D (`contracts/body3d`, 20 em `core/body3d`, `art/body3d/body` e `shapes`,
     //             `render/Body3D` e `core/head/rounded-box` — a cabeça de lado com as arestas redondas)
-    assert.equal(jsFiles.length, 477, 'esperados 477 ficheiros .js em dist/');
-    assert.equal(dtsFiles.length, 476, 'esperados 476 ficheiros .d.ts em dist/');
+    // 2026-12-08: +2 módulos do 3D nas composições (core/body3d/from-2d e render/Body3DSeat).
+    assert.equal(jsFiles.length, 479, 'esperados 479 ficheiros .js em dist/');
+    assert.equal(dtsFiles.length, 478, 'esperados 478 ficheiros .d.ts em dist/');
     assert.equal(mapFiles.length, 0, 'zero ficheiros .map permitidos em dist/');
     assert.equal(rawTsFiles.length, 0, 'zero ficheiros .ts/.tsx crus permitidos em dist/');
 

@@ -281,6 +281,13 @@ const { motions, warnings } = loadBodyMotions(bytes, file.name); // o formato sa
 - **Uma roupa por agora**: o fato, na cor do visual. **O elenco** veste-o com a sua cabeça e as suas mãos.
 - **Exemplos sem ficheiro**: `sampleBvh('acenar' | 'apresentar' | 'apontar' | 'pensar' | 'palmas' | 'andar')`.
 
+**O corpo 3D nos vídeos gerados** (2026-12-08): o estúdio passa a desenhar os LUGARES das composições com o corpo 3D
+em vez do `<Anchor>` 2D. O `Seat3D` (exportado em `render/Body3DSeat`) resolve o mesmo estado 2D, passa-o a uma pose
+sentada (`bodyPoseFrom2D`) e desenha-o na mesma caixa/`viewBox`, com o microfone do set; `furniture: false` desenha o
+corpo sem a mesa nem a cadeira (a fala, enquadrada pela cintura). As composições `AnchorTalk` e `AnchorReview` têm a
+prop `characters3d` — omissa, o desenho de sempre, byte a byte; a biblioteca ao vivo, o Studio e as folhas continuam em
+2D.
+
 ### 8. O que o motor desenha (o catálogo da v1.2.0, 2026-12-02)
 
 - **163 poses** (83 com ciclo próprio), 31 formas de luva e 13 objetos na mão, nos quinze personagens (v1.2.0: mais 30 poses — `pointDown`, `checkWatch`, `drumRoll`, `tada`, `groove`, `wipeBrow`… — e as mãos `spread`, `beckon`, `beak`, `rub`, `snap`). **11 poses novas**: `explainOneHand`, `explainWide`, `presentBoth`, `steeple` (mãos em tenda), `sizeWide`, `pointToSelf`, `brushOff`, `fingerWag`, `tapTemple`, `pointAside`, `raiseLevel` — `brushOff`, `fingerWag` e `tapTemple` com ciclo.

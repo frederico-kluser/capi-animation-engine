@@ -59,6 +59,7 @@ export interface AnchorTalkProps {
     camera?: readonly CameraShot[];
     profile?: VideoProfileId;
     captions?: CaptionTrack;
+    characters3d?: boolean;
 }
 export type TalkAspectId = 'native' | '16:9' | '9:16' | '1:1' | '4:5';
 export declare const TALK_ASPECTS: Record<TalkAspectId, {
@@ -117,6 +118,7 @@ export interface TalkFrameViewProps {
     fxOn?: 'frame' | 'content' | undefined;
     caption?: CaptionFrame | null | undefined;
     state?: ResolvedAnchorState | undefined;
+    characters3d?: boolean;
 }
 export declare function TalkFrameView(props: TalkFrameViewProps): ReactElement;
 export interface TalkStillViewProps {
@@ -125,6 +127,7 @@ export interface TalkStillViewProps {
     size?: FrameSize | undefined;
     idPrefix?: string | undefined;
     caption?: CaptionFrame | null | undefined;
+    characters3d?: boolean;
 }
 export declare function TalkStillView(props: TalkStillViewProps): ReactElement;
 export declare function AnchorTalk(props: AnchorTalkProps): ReactElement;
