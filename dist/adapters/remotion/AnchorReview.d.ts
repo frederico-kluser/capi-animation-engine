@@ -59,6 +59,7 @@ export interface ReviewFrameViewProps {
         commentary: boolean;
     };
     names?: Partial<Record<PodcastSeat, string>>;
+    characters3d?: boolean;
     states?: (seat: PodcastSeat, plane: 'top' | 'under') => ResolvedAnchorState | undefined;
 }
 export interface AnchorReviewProps {
@@ -67,6 +68,7 @@ export interface AnchorReviewProps {
     aspect?: ReviewAspect;
     assetsBase?: string;
     background?: ReviewBackground;
+    characters3d?: boolean;
     subtitles?: {
         video: boolean;
         commentary: boolean;

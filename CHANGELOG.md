@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+
+- **Os personagens em 3D nas composições do estúdio** (2026-12-08): o corpo 3D deixou de ser só do `<Body3D>` e passou
+  a desenhar os LUGARES dos vídeos gerados. O `Seat3D` (novo `render/Body3DSeat`) resolve o mesmo estado 2D do
+  `<Anchor>`, passa-o a uma pose sentada (`core/body3d/from-2d`) e desenha-o na mesma caixa/`viewBox`, com o
+  microfone do set a pousar no tampo — e o `furniture: false` deixa-o desenhar o corpo sem a mesa nem a cadeira (a
+  fala, enquadrada pela cintura, e a review/podcast usam-no). As composições `AnchorTalk` e `AnchorReview` ganharam a
+  prop `characters3d` (omissa: o desenho de sempre, byte a byte); as exportações do estúdio ligam-na e o
+  `Body3DArt` ganhou `furniture`. O `from-2d` saiu do estúdio para `core/body3d` do motor.
+
 ## [1.5.0] - 2026-12-07
 
 ### Features

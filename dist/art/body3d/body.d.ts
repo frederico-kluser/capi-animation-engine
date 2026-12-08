@@ -13,5 +13,6 @@ export interface Body3DArtProps {
     outfit?: Outfit | undefined;
     character?: CharacterSpec | undefined;
     palette?: Palette | undefined;
+    furniture?: boolean | undefined;
 }
-export declare function Body3DArt({ body, stage, ids, face, outfit, character, palette }: Body3DArtProps): ReactElement;
+export declare function Body3DArt({ body, stage, ids, face, outfit, character, palette, furniture }: Body3DArtProps): ReactElement;
