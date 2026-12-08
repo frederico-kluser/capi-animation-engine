@@ -5,6 +5,21 @@ All notable changes to **capi-animation-engine** will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0](https://github.com/frederico-kluser/capi-animation-engine/compare/v1.6.0...v1.7.0) (2026-12-08)
+
+
+### Features
+
+* **engine:** a Grace Hopper e a haste dos óculos pelo rosto ([#5](https://github.com/frederico-kluser/capi-animation-engine/issues/5)) ([1e873ce](https://github.com/frederico-kluser/capi-animation-engine/commit/1e873ce0fabf2e7fd8a2a8133acf79a1e277b481))
+* **engine:** nove personagens, mãos de cinco dedos e assets (v1.1.0) ([#2](https://github.com/frederico-kluser/capi-animation-engine/issues/2)) ([3ab03f4](https://github.com/frederico-kluser/capi-animation-engine/commit/3ab03f4be92adbb9eb1f916b7ffdf437913bafad))
+* **engine:** o corpo 3D a partir de ficheiros de animação ([#11](https://github.com/frederico-kluser/capi-animation-engine/issues/11)) ([a9ff8c7](https://github.com/frederico-kluser/capi-animation-engine/commit/a9ff8c76db7d2b1880679f16e838d2aa47fb1c03))
+* **engine:** o lipsync ao vivo e o catalogo do estudio no dist ([#7](https://github.com/frederico-kluser/capi-animation-engine/issues/7)) ([db1ad2b](https://github.com/frederico-kluser/capi-animation-engine/commit/db1ad2b6cd9529a580802c93794bb4aba4a84bda))
+* **engine:** os personagens em 3D nas composições dos vídeos ([#13](https://github.com/frederico-kluser/capi-animation-engine/issues/13)) ([fca4b58](https://github.com/frederico-kluser/capi-animation-engine/commit/fca4b58962caa93187ee557479486f989cb94f26))
+* **engine:** os rotulos da aula em cada lingua ([#9](https://github.com/frederico-kluser/capi-animation-engine/issues/9)) ([bccfe84](https://github.com/frederico-kluser/capi-animation-engine/commit/bccfe8432d6afcefdb3b73e5febe4f4e422c5408))
+* **engine:** publica motor ofuscado com movement.json encriptado ([0fbee6b](https://github.com/frederico-kluser/capi-animation-engine/commit/0fbee6b4c405315f019a27aa5177d2f7421d1847))
+* **engine:** sincroniza o estúdio com o novo Anotar no ar e as notícias ([#3](https://github.com/frederico-kluser/capi-animation-engine/issues/3)) ([e8e3269](https://github.com/frederico-kluser/capi-animation-engine/commit/e8e32692625c121175c2e8b6d967ab52e91db886))
+* **engine:** sincroniza os gestos de mesa «aula e conversa» ([#4](https://github.com/frederico-kluser/capi-animation-engine/issues/4)) ([42529cd](https://github.com/frederico-kluser/capi-animation-engine/commit/42529cd6fe29cf3503c946abed83976e1b88fdf4))
+
 ## [Unreleased]
 
 ## [1.6.0] - 2026-12-08
